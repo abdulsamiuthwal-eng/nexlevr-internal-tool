@@ -8,6 +8,18 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - **Reviewer Dashboard:** View all interns, inspect submitted work, leave review feedback, and approve or request revisions.
 - **Database & Deployment:** Backed by Supabase (PostgreSQL + Auth) and deployed on Vercel.
 
+## Local Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a free project on [Supabase](https://supabase.com) and run the SQL in `supabase/migrations/001_init.sql` inside the Supabase SQL Editor.
+3. Copy `.env.example` to `.env.local` and add your `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
 ## Folder Structure
 ```text
 src/
