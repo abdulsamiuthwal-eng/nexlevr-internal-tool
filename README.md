@@ -12,7 +12,7 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 1. Install dependencies:
    ```bash
    npm install 
-   ```
+   ``` 
 2. Create a free project on [Supabase](https://supabase.com) and run the SQL in `supabase/migrations/001_init.sql` inside the Supabase SQL Editor.
 3. Copy `.env.example` to `.env.local` and add your `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 4. Start the development server:
