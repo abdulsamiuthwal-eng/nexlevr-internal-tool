@@ -33,3 +33,19 @@ export interface Submission {
   created_at: string;
   updated_at: string;
 }
+
+export interface SubmissionWithDetails extends Submission {
+  task?: Pick<Task, 'id' | 'title' | 'xp' | 'order_index'>;
+  intern?: Pick<Profile, 'id' | 'full_name' | 'email' | 'track'>;
+}
+
+export interface InternProgress {
+  intern: Profile;
+  totalTasks: number;
+  approvedCount: number;
+  pendingCount: number;
+  needsRevisionCount: number;
+  earnedXp: number;
+  totalXp: number;
+  completionPercent: number;
+}
