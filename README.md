@@ -20,6 +20,12 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
    npm run dev
    ```
 
+## API & Auth Endpoints
+- `GET /api/health` — Database connectivity check
+- `GET /api/tasks` — Authenticated list of Advanced Track quests
+- `GET /auth/callback` — Supabase auth code exchange
+- `POST /auth/signout` — Sign out and redirect to `/login`
+
 ## Folder Structure
 ```text
 src/
