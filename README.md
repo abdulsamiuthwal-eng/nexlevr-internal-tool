@@ -9,7 +9,7 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - **Database & Deployment:** Backed by Supabase (PostgreSQL + Auth) and deployed on Vercel.
 
 ## Local Setup
-1. Install dependencies:
+1. Install dependencies: 
    ```bash
    npm install 
    ``` 
