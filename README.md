@@ -23,8 +23,14 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 ## API & Auth Endpoints
 - `GET /api/health` — Database connectivity check
 - `GET /api/tasks` — Authenticated list of Advanced Track quests
+- `POST /api/auth/demo` — Instant 1-click demo sign-in (`intern` / `reviewer`)
 - `GET /auth/callback` — Supabase auth code exchange
 - `POST /auth/signout` — Sign out and redirect to `/login`
+
+## Pages
+- `/login` — Sign-in, Sign-up (Intern/Reviewer), and 1-click Demo Access
+- `/intern` — Role-guarded Intern workspace
+- `/reviewer` — Role-guarded Reviewer console
 
 ## Folder Structure
 ```text
