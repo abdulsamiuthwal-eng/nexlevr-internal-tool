@@ -10,6 +10,7 @@ async function RoleRedirect() {
   }
 
   redirect(session.profile.role === 'reviewer' ? '/reviewer' : '/intern');
+  return null;
 }
 
 export default function HomePage() {
