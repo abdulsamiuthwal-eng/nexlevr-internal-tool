@@ -1,7 +1,8 @@
+import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { getCurrentSession } from '@/lib/auth/session';
 
-export default async function HomePage() {
+async function RoleRedirect() {
   const session = await getCurrentSession();
 
   if (!session?.profile) {
@@ -9,4 +10,18 @@ export default async function HomePage() {
   }
 
   redirect(session.profile.role === 'reviewer' ? '/reviewer' : '/intern');
+}
+
+export default function HomePage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-zinc-50 text-sm text-zinc-500">
+          Loading...
+        </main>
+      }
+    >
+      <RoleRedirect />
+    </Suspense>
+  );
 }
