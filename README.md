@@ -29,8 +29,8 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 
 ## Pages
 - `/login` — Sign-in, Sign-up (Intern/Reviewer), and 1-click Demo Access
-- `/intern` — Role-guarded Intern workspace
-- `/reviewer` — Role-guarded Reviewer console
+- `/intern` — Role-guarded Intern workspace with shared Navbar, XP progress card & KPIs
+- `/reviewer` — Role-guarded Reviewer console with shared Navbar & KPI overview
 
 ## Folder Structure
 ```text
