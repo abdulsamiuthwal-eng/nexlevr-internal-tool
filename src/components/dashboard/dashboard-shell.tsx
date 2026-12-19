@@ -1,5 +1,6 @@
 import type { Profile } from '@/types/database';
 import { Navbar } from './navbar';
+import { NexlevrFooter } from './footer';
 
 export function DashboardShell({
   profile,
@@ -9,14 +10,12 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50">
+    <div className="relative z-10 flex min-h-screen flex-col">
       <Navbar profile={profile} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pb-8 pt-28 sm:px-6 sm:pt-32">
         {children}
       </main>
-      <footer className="border-t border-zinc-200 bg-white py-4 text-center text-xs text-zinc-400">
-        NEXLEVR Internal Tool · AI-Native Full Stack Track
-      </footer>
+      <NexlevrFooter />
     </div>
   );
 }
