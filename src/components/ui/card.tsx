@@ -1,15 +1,22 @@
 import * as React from 'react';
+import { cn } from '@/lib/utils/cn';
 
 export function Card({
-  className = '',
+  className,
+  style,
   children,
 }: {
   className?: string;
+  style?: React.CSSProperties;
   children: React.ReactNode;
 }) {
   return (
     <div
-      className={`rounded-2xl border border-zinc-200 bg-white shadow-sm ${className}`}
+      style={style}
+      className={cn(
+        'rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--card-shadow)] transition-all duration-300',
+        className
+      )}
     >
       {children}
     </div>
@@ -17,45 +24,54 @@ export function Card({
 }
 
 export function CardHeader({
-  className = '',
+  className,
   children,
 }: {
   className?: string;
   children: React.ReactNode;
 }) {
-  return <div className={`p-6 pb-3 ${className}`}>{children}</div>;
+  return <div className={cn('p-6 pb-3 sm:p-7 sm:pb-3', className)}>{children}</div>;
 }
 
 export function CardTitle({
-  className = '',
+  className,
   children,
 }: {
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <h2 className={`text-xl font-semibold tracking-tight text-zinc-900 ${className}`}>
+    <h2
+      className={cn(
+        'text-[22px] font-bold leading-[1.25] tracking-[-0.02em] text-[var(--ink)]',
+        className
+      )}
+    >
       {children}
     </h2>
   );
 }
 
 export function CardDescription({
-  className = '',
+  className,
   children,
 }: {
   className?: string;
   children: React.ReactNode;
 }) {
-  return <p className={`mt-1 text-sm text-zinc-500 ${className}`}>{children}</p>;
+  return (
+    <p className={cn('mt-1 text-sm text-[var(--ink-muted)]', className)}>
+      {children}
+    </p>
+  );
 }
 
 export function CardContent({
-  className = '',
+  className,
   children,
 }: {
   className?: string;
   children: React.ReactNode;
 }) {
-  return <div className={`p-6 pt-3 ${className}`}>{children}</div>;
+  return <div className={cn('p-6 pt-3 sm:p-7 sm:pt-3', className)}>{children}</div>;
 }

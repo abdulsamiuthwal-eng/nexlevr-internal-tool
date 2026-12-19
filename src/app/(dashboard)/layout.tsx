@@ -20,10 +20,10 @@ export default function DashboardLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-50 p-6">
-          <div className="mx-auto max-w-6xl space-y-6">
-            <Skeleton className="h-14 w-full" />
-            <Skeleton className="h-40 w-full" />
+        <div className="min-h-screen bg-[var(--paper)] p-6 pt-28">
+          <div className="mx-auto max-w-[1200px] space-y-6">
+            <Skeleton className="h-14 w-72" />
+            <Skeleton className="h-64 w-full" />
           </div>
         </div>
       }

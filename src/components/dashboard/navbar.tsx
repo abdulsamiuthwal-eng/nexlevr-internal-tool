@@ -1,12 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { NexlevrLogo } from '@/components/brand/nexlevr-logo';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Avatar } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { SignOutButton } from '@/components/auth/sign-out-button';
 import { cn } from '@/lib/utils/cn';
 import type { Profile } from '@/types/database';
 import { getNavLinksForRole } from './nav-links';
@@ -14,105 +14,118 @@ import { getNavLinksForRole } from './nav-links';
 export function Navbar({ profile }: { profile: Profile }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navLinks = getNavLinksForRole(profile.role);
 
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-6">
-          <Link
-            href={profile.role === 'reviewer' ? '/reviewer' : '/intern'}
-            className="flex items-center gap-2 text-lg font-bold tracking-tight text-zinc-900"
-          >
-            <span>NEXLEVR</span>
-            <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
-              Internal
-            </span>
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {navLinks.map((item) => {
-              const active = pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-                    active
-                      ? 'bg-zinc-900 text-white'
-                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <Badge
-            className={cn(
-              'capitalize',
-              profile.role === 'reviewer'
-                ? 'border-red-200 bg-red-50 text-red-700'
-                : 'border-zinc-200 bg-zinc-100 text-zinc-700'
-            )}
-          >
-            {profile.role}
-          </Badge>
-          <div className="flex items-center gap-2.5">
-            <Avatar name={profile.full_name} role={profile.role} />
-            <div className="text-left leading-tight">
-              <p className="text-sm font-medium text-zinc-900">
-                {profile.full_name}
-              </p>
-              <p className="text-xs text-zinc-500">{profile.email}</p>
-            </div>
-          </div>
-          <SignOutButton />
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 md:hidden"
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+      <div
+        className={cn(
+          'mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center rounded-full px-3 py-2 transition-all duration-500 lg:grid-cols-[1fr_auto_1fr]',
+          scrolled
+            ? 'border border-[var(--border-subtle)] bg-[var(--nav-glass)] shadow-sm backdrop-blur-2xl'
+            : 'border border-transparent bg-transparent'
+        )}
+      >
+        <Link
+          href={profile.role === 'reviewer' ? '/reviewer' : '/intern'}
+          className="inline-flex w-fit items-center gap-3 pl-2"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <NexlevrLogo />
+        </Link>
+
+        <nav className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1 backdrop-blur-2xl lg:flex">
+          {navLinks.map((item) => {
+            const active = pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'rounded-full px-5 py-2 text-[15px] font-medium transition-all duration-150',
+                  active
+                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center justify-end gap-2.5">
+          <ThemeToggle />
+
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <Avatar name={profile.full_name} role={profile.role} />
+            <form action="/auth/signout" method="post">
+              <button
+                type="submit"
+                className="inline-flex h-11 items-center gap-3 rounded-full bg-[var(--cta-bg)] py-1.5 pl-5 pr-1.5 text-sm font-bold text-[var(--cta-text)] transition-all duration-150 hover:brightness-110 active:scale-95"
+              >
+                <span>Sign Out</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--paper)] text-[var(--ink)]">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </button>
+            </form>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] text-[var(--ink)] backdrop-blur-md lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-zinc-200 bg-white px-4 py-4 md:hidden">
+        <div className="mx-auto mt-2 max-w-[1440px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] p-4 shadow-[var(--card-shadow)] backdrop-blur-2xl lg:hidden">
           <div className="flex items-center gap-3 pb-3">
             <Avatar name={profile.full_name} role={profile.role} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-zinc-900">
+              <p className="truncate text-sm font-bold text-[var(--ink)]">
                 {profile.full_name}
               </p>
-              <p className="truncate text-xs text-zinc-500">{profile.email}</p>
+              <p className="truncate text-xs text-[var(--ink-muted)]">
+                {profile.email}
+              </p>
             </div>
-            <Badge className="border-zinc-200 bg-zinc-100 text-zinc-700 capitalize">
-              {profile.role}
-            </Badge>
           </div>
-          <nav className="space-y-1 border-t border-zinc-100 pt-3">
+          <nav className="space-y-1 border-t border-[var(--border-subtle)] pt-3">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100"
+                className="block rounded-full px-4 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-tint)]"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-3 border-t border-zinc-100 pt-3">
-            <SignOutButton />
-          </div>
+          <form action="/auth/signout" method="post" className="mt-3 pt-2">
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-sm font-bold text-[var(--cta-text)]"
+            >
+              <span>Sign Out</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </form>
         </div>
       ) : null}
     </header>

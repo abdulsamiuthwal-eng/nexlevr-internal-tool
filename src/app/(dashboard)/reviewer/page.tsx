@@ -10,18 +10,19 @@ async function ReviewerConsoleContent() {
   const profile = await requireRole('reviewer');
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
-        title="Reviewer Console"
-        subtitle={`Signed in as ${profile.full_name} · Evaluate submissions & track intern progress`}
+        eyebrow="Reviewer Console · Evaluation"
+        title="Intern Reviews"
+        subtitle={`Signed in as ${profile.full_name}. Inspect live deployments, leave feedback, and approve quests.`}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="animate-fade-up-delay grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           icon={Users}
           label="Active Interns"
           value="—"
-          helper="Connected in Day 7"
+          helper="Live DB wiring next"
         />
         <StatCard
           icon={Inbox}
@@ -39,8 +40,8 @@ async function ReviewerConsoleContent() {
 
       <EmptyState
         icon={ClipboardCheck}
-        title="Review Queue Ready for Wiring"
-        description="The shared Reviewer layout and KPI overview are live. Next, we will connect the live intern roster and review actions."
+        title="Review Queue Ready"
+        description="The Nexlevr-styled Reviewer Console is live. In the next step, we will connect real intern rosters, submission links, and Approve / Needs Revision actions."
       />
     </div>
   );
@@ -51,8 +52,12 @@ export default function ReviewerPage() {
     <Suspense
       fallback={
         <div className="space-y-6">
-          <Skeleton className="h-10 w-64" />
-          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-14 w-64" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
+          </div>
         </div>
       }
     >
