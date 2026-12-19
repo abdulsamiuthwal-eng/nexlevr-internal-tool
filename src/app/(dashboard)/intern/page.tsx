@@ -1,65 +1,71 @@
 import { Suspense } from 'react';
+import { CheckCircle2, Clock, FolderKanban, Sparkles } from 'lucide-react';
 import { requireRole } from '@/lib/auth/guards';
-import { SignOutButton } from '@/components/auth/sign-out-button';
-import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { PageHeader } from '@/components/dashboard/page-header';
+import { StatCard } from '@/components/dashboard/stat-card';
+import { XpProgressCard } from '@/components/dashboard/xp-progress-card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Skeleton } from '@/components/ui/skeleton';
 
 async function InternWorkspaceContent() {
   const profile = await requireRole('intern');
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-zinc-900">
-            Intern Workspace
-          </h1>
-          <p className="text-sm text-zinc-500">
-            Signed in as {profile.full_name} ({profile.email})
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Badge className="border-zinc-200 bg-zinc-100 text-zinc-800 capitalize">
-            {profile.role}
-          </Badge>
-          <SignOutButton />
-        </div>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        title={`Welcome, ${profile.full_name}`}
+        subtitle={`Track: ${profile.track}`}
+      />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Authentication Connected</CardTitle>
-          <CardDescription>Track: {profile.track}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-zinc-600">
-            Your session is verified with Supabase Auth. Full quest progress and
-            task submission controls will be added in the next milestone.
-          </p>
-        </CardContent>
-      </Card>
+      <XpProgressCard
+        earnedXp={0}
+        totalXp={600}
+        approvedCount={0}
+        totalTasks={2}
+        track={profile.track}
+      />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatCard
+          icon={FolderKanban}
+          label="Assigned Quests"
+          value={2}
+          helper="Advanced track"
+        />
+        <StatCard
+          icon={Clock}
+          label="Pending Review"
+          value={0}
+          helper="Awaiting reviewer"
+        />
+        <StatCard
+          icon={CheckCircle2}
+          label="Approved"
+          value={0}
+          helper="Completed quests"
+        />
+      </div>
+
+      <EmptyState
+        icon={Sparkles}
+        title="Quest List & Submission Form Coming Next"
+        description="Your shared dashboard shell and XP tracker are ready. Next, we will connect live quests and project submissions from Supabase."
+      />
     </div>
   );
 }
 
 export default function InternPage() {
   return (
-    <main className="min-h-screen bg-zinc-50 p-6 sm:p-10">
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-4xl text-sm text-zinc-500">
-            Loading intern workspace...
-          </div>
-        }
-      >
-        <InternWorkspaceContent />
-      </Suspense>
-    </main>
+    <Suspense
+      fallback={
+        <div className="space-y-6">
+          <Skeleton className="h-10 w-64" />
+          <Skeleton className="h-36 w-full" />
+        </div>
+      }
+    >
+      <InternWorkspaceContent />
+    </Suspense>
   );
 }
