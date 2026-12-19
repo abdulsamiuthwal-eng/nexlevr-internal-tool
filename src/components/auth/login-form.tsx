@@ -92,17 +92,17 @@ export function LoginForm({ initialError }: { initialError?: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex rounded-lg bg-zinc-100 p-1">
+      <div className="flex rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1">
         <button
           type="button"
           onClick={() => {
             setMode('signin');
             setError('');
           }}
-          className={`flex-1 rounded-md py-2 text-sm font-medium transition-colors ${
+          className={`flex-1 rounded-full py-2 text-sm font-bold transition-all duration-150 ${
             mode === 'signin'
-              ? 'bg-white text-zinc-900 shadow-sm'
-              : 'text-zinc-600 hover:text-zinc-900'
+              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
           }`}
         >
           Sign In
@@ -113,10 +113,10 @@ export function LoginForm({ initialError }: { initialError?: string }) {
             setMode('signup');
             setError('');
           }}
-          className={`flex-1 rounded-md py-2 text-sm font-medium transition-colors ${
+          className={`flex-1 rounded-full py-2 text-sm font-bold transition-all duration-150 ${
             mode === 'signup'
-              ? 'bg-white text-zinc-900 shadow-sm'
-              : 'text-zinc-600 hover:text-zinc-900'
+              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
+              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
           }`}
         >
           Create Account
@@ -138,7 +138,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
               required
             />
             <div className="space-y-1.5">
-              <label className="block text-sm font-medium text-zinc-800">
+              <label className="block text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
                 Role
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -147,10 +147,10 @@ export function LoginForm({ initialError }: { initialError?: string }) {
                     key={option}
                     type="button"
                     onClick={() => setRole(option)}
-                    className={`rounded-lg border px-3 py-2 text-sm font-medium capitalize transition-colors ${
+                    className={`rounded-full border px-3 py-2 text-sm font-bold capitalize transition-all duration-150 ${
                       role === option
-                        ? 'border-zinc-900 bg-zinc-900 text-white'
-                        : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50'
+                        ? 'border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                        : 'border-[var(--border-subtle)] bg-[var(--paper)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {option}
@@ -194,10 +194,12 @@ export function LoginForm({ initialError }: { initialError?: string }) {
 
       <div className="relative">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-zinc-200" />
+          <span className="w-full border-t border-[var(--border-subtle)]" />
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-white px-2 text-zinc-400">or</span>
+        <div className="relative flex justify-center text-[11px] font-bold uppercase tracking-[0.18em]">
+          <span className="bg-[var(--surface)] px-3 text-[var(--ink-soft)]">
+            or
+          </span>
         </div>
       </div>
 
