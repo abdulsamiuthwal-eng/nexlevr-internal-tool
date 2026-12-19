@@ -7,6 +7,7 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - **Intern Dashboard:** View assigned quests, submit project links & notes, and track approval status and XP progress.
 - **Reviewer Dashboard:** View all interns, inspect submitted work, leave review feedback, and approve or request revisions.
 - **Database & Deployment:** Backed by Supabase (PostgreSQL + Auth) and deployed on Vercel.
+- **Design System:** Nexlevr-inspired Light (`#f6f3ee` + `#d7372a`) & Dark (`#0d0d0d` + `#2dd4bf` + ambient red silk glow) themes with `Space Grotesk`, floating frosted-glass pill navbar, espresso Rank/XP card, timeline quest rail, and dot-grid glowing footer.
 
 ## Local Setup
 1. Install dependencies: 
