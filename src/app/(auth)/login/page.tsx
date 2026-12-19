@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { AuthBrandPanel } from '@/components/auth/auth-brand-panel';
 import { LoginForm } from '@/components/auth/login-form';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import {
   Card,
   CardContent,
@@ -29,11 +30,15 @@ export default function LoginPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2">
+    <main className="relative z-10 flex min-h-screen flex-col px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto mb-6 flex w-full max-w-5xl justify-end">
+        <ThemeToggle />
+      </div>
+
+      <div className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-2">
         <AuthBrandPanel />
 
-        <Card className="flex flex-col justify-center">
+        <Card className="animate-fade-up-delay flex flex-col justify-center">
           <CardHeader>
             <CardTitle>Welcome back</CardTitle>
             <CardDescription>
@@ -43,7 +48,7 @@ export default function LoginPage({
           <CardContent>
             <Suspense
               fallback={
-                <div className="h-64 animate-pulse rounded-lg bg-zinc-100" />
+                <div className="h-64 animate-pulse rounded-2xl bg-[var(--surface-tint)]" />
               }
             >
               <LoginFormSection searchParams={searchParams} />
