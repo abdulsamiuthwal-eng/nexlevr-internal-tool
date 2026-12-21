@@ -49,3 +49,12 @@ export interface InternProgress {
   totalXp: number;
   completionPercent: number;
 }
+
+export type QuestFilter = 'all' | 'active' | 'submitted';
+
+export interface InternDashboardData {
+  profile: Profile;
+  tasks: Task[];
+  submissions: SubmissionWithDetails[];
+  progress: InternProgress;
+}
