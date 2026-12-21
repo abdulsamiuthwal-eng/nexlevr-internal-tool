@@ -24,17 +24,31 @@ export function QuestCard({
   return (
     <div className="relative flex gap-4 sm:gap-5">
       <div className="flex flex-col items-center">
-        <div
-          className={cn(
-            'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300',
-            active
-              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] ring-[6px] ring-white/20 shadow-[0_0_24px_rgba(255,255,255,0.28)]'
-              : locked
-                ? 'border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-soft)] backdrop-blur-md'
-                : 'border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] backdrop-blur-md'
-          )}
-        >
-          {locked ? <Lock className="h-4 w-4" /> : task.order_index}
+        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+          {active ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="quest-node-halo pointer-events-none absolute inset-0 rounded-full border-2 border-[var(--accent)]"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,var(--accent-glow)_0%,transparent_70%)] opacity-70 blur-sm"
+              />
+            </>
+          ) : null}
+          <div
+            className={cn(
+              'relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300',
+              active
+                ? 'quest-node-glow bg-[var(--cta-bg)] text-[var(--cta-text)]'
+                : locked
+                  ? 'border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-soft)] backdrop-blur-md'
+                  : 'border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] backdrop-blur-md'
+            )}
+          >
+            {locked ? <Lock className="h-4 w-4" /> : task.order_index}
+          </div>
         </div>
         <div className="mt-2 w-px flex-1 bg-[var(--border-subtle)]" />
       </div>
