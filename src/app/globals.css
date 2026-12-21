@@ -112,12 +112,22 @@ body {
 .nexlevr-dark-backdrop {
   opacity: 0;
   visibility: hidden;
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
   transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 html[data-theme="dark"] .nexlevr-dark-backdrop {
   opacity: 1;
   visibility: visible;
+}
+
+html[data-theme="light"] .nexlevr-logo-img {
+  filter: brightness(0) saturate(100%);
+}
+
+.nexlevr-logo-img-light {
+  filter: none !important;
 }
 
 .nexlevr-bulb-glow {

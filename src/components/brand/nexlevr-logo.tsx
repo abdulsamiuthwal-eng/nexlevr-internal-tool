@@ -1,17 +1,25 @@
+import Image from 'next/image';
 import { cn } from '@/lib/utils/cn';
 
-export function NexlevrLogo({ className }: { className?: string }) {
+export function NexlevrLogo({
+  className,
+  forceLight = false,
+}: {
+  className?: string;
+  forceLight?: boolean;
+}) {
   return (
-    <span
+    <Image
+      src="/nexlevr-logo.png"
+      alt="NEXLEVR"
+      width={66}
+      height={48}
+      priority
       className={cn(
-        'inline-flex flex-col font-bold leading-[0.86] tracking-[-0.06em] text-[var(--ink)] select-none',
+        'h-10 w-auto select-none object-contain transition-[filter] duration-300 sm:h-11',
+        forceLight ? 'nexlevr-logo-img-light' : 'nexlevr-logo-img',
         className
       )}
-    >
-      <span className="text-[19px]">NEX</span>
-      <span className="text-[19px]">
-        LEVR<span className="text-[var(--accent)]">.</span>
-      </span>
-    </span>
+    />
   );
 }
