@@ -19,7 +19,7 @@ export function AuthBrandPanel() {
       }}
     >
       <div>
-        <NexlevrLogo className="[&_*]:text-[#f6efe7]" />
+        <NexlevrLogo forceLight className="h-12 sm:h-14" />
 
         <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--accent-amber)]">
           <Sparkles className="h-3.5 w-3.5" />
