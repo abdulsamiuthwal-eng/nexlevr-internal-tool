@@ -8,6 +8,14 @@ export interface Profile {
   email: string;
   role: UserRole;
   track: string;
+  avatar_url?: string | null;
+  bio?: string | null;
+  github_url?: string | null;
+  linkedin_url?: string | null;
+  portfolio_url?: string | null;
+  email_notifications?: boolean;
+  review_alerts?: boolean;
+  public_profile?: boolean;
   created_at: string;
 }
 
