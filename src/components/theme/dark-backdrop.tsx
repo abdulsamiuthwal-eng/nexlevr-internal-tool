@@ -2,22 +2,22 @@ export function DarkBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="nexlevr-dark-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="nexlevr-dark-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[760px] overflow-hidden"
     >
       {/* Top-left blood-red bulb spotlight */}
-      <div className="nexlevr-bulb-glow absolute -left-32 -top-36 h-[560px] w-[720px] rounded-full" />
+      <div className="nexlevr-bulb-glow absolute -left-32 -top-36 h-[540px] w-[700px] rounded-full" />
 
       {/* Secondary soft right edge crimson rim */}
-      <div className="nexlevr-rim-glow absolute -bottom-24 -right-28 h-[480px] w-[620px] rounded-full" />
+      <div className="nexlevr-rim-glow absolute bottom-4 -right-28 h-[420px] w-[580px] rounded-full" />
 
       {/* Faint architectural vertical & horizontal grid lines */}
       <div className="nexlevr-dark-grid absolute inset-0" />
 
-      {/* Animated silk waveform ribbons */}
+      {/* Animated silk waveform ribbons confined to hero section */}
       <svg
         viewBox="0 0 1440 420"
         preserveAspectRatio="xMidYMax slice"
-        className="nexlevr-wave-left absolute bottom-0 left-0 h-[380px] w-full opacity-75"
+        className="nexlevr-wave-left absolute bottom-0 left-0 h-[340px] w-full opacity-80"
       >
         <defs>
           <linearGradient id="crimsonWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -27,9 +27,9 @@ export function DarkBackdrop() {
             <stop offset="100%" stopColor="#e11d2e" stopOpacity="0.42" />
           </linearGradient>
           <linearGradient id="crimsonWaveB" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ff3b4f" stopOpacity="0.32" />
+            <stop offset="0%" stopColor="#ff3b4f" stopOpacity="0.34" />
             <stop offset="45%" stopColor="#6b0814" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#ff7a45" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#ff7a45" stopOpacity="0.3" />
           </linearGradient>
           <filter id="waveBlur" x="-10%" y="-20%" width="120%" height="140%">
             <feGaussianBlur stdDeviation="12" />
