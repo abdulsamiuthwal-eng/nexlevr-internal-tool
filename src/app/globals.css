@@ -238,3 +238,56 @@ html[data-theme="light"] .nexlevr-logo-img {
 .animate-fade-up-delay {
   animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
+
+.collapsible-grid {
+  display: grid;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    margin 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collapsible-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapsible-grid[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.collapsible-inner {
+  overflow: hidden;
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover-in {
+  animation: popover-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes form-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-form-swap {
+  animation: form-swap 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
