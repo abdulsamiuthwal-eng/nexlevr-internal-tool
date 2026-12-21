@@ -17,7 +17,7 @@ export function NexlevrFooter() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
               </span>
-              <span>AI-Native Full Stack · Advanced Track Portal</span>
+              <span>All 44 Tracks · Intern &amp; Reviewer Portal</span>
             </div>
           </div>
 
