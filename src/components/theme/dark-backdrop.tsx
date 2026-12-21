@@ -2,7 +2,7 @@ export function DarkBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="nexlevr-dark-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[760px] overflow-hidden"
+      className="nexlevr-dark-backdrop pointer-events-none absolute inset-x-0 top-0 z-0 h-[900px] overflow-hidden"
     >
       {/* Top-left blood-red bulb spotlight */}
       <div className="nexlevr-bulb-glow absolute -left-32 -top-36 h-[540px] w-[700px] rounded-full" />

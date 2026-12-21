@@ -22,7 +22,7 @@ export function XpProgressCard({
   return (
     <div className="space-y-4">
       <div
-        className="rounded-[24px] border p-6"
+        className="rounded-[24px] border p-6 backdrop-blur-xl"
         style={{
           background: 'var(--rank-card-bg)',
           color: 'var(--rank-card-text)',
@@ -53,7 +53,7 @@ export function XpProgressCard({
         </p>
       </div>
 
-      <div className="rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)]">
+      <div className="rounded-[22px] border border-[var(--border-subtle)] bg-[var(--surface)] p-5 shadow-[var(--card-shadow)] backdrop-blur-xl">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--ink-soft)]">
           {track}
         </p>

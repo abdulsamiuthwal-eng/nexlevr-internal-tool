@@ -26,12 +26,12 @@ export function QuestCard({
       <div className="flex flex-col items-center">
         <div
           className={cn(
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300',
+            'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300',
             active
-              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] ring-4 ring-[var(--accent-ring)]'
+              ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] ring-[6px] ring-white/20 shadow-[0_0_24px_rgba(255,255,255,0.28)]'
               : locked
-                ? 'border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-soft)]'
-                : 'border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)]'
+                ? 'border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--ink-soft)] backdrop-blur-md'
+                : 'border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] backdrop-blur-md'
           )}
         >
           {locked ? <Lock className="h-4 w-4" /> : task.order_index}
@@ -41,7 +41,7 @@ export function QuestCard({
 
       <article
         className={cn(
-          'mb-5 flex-1 rounded-[22px] border p-6 transition-all duration-300 sm:p-7',
+          'mb-5 flex-1 rounded-[24px] border p-6 backdrop-blur-xl transition-all duration-300 sm:p-8',
           active
             ? 'border-[var(--accent-ring)]'
             : 'border-[var(--border-subtle)] bg-[var(--surface-muted)] hover:-translate-y-0.5'

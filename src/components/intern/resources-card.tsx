@@ -24,7 +24,7 @@ const RESOURCES = [
 
 export function ResourcesCard() {
   return (
-    <section className="space-y-4">
+    <section id="resources-section" className="scroll-mt-28 space-y-4">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Learn Before You Build

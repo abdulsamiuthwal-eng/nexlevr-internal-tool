@@ -14,7 +14,7 @@ export function Card({
     <div
       style={style}
       className={cn(
-        'rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--card-shadow)] transition-all duration-300',
+        'rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--card-shadow)] backdrop-blur-xl transition-all duration-300',
         className
       )}
     >

@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import { requireRole } from '@/lib/auth/guards';
 import { getInternDashboardData } from '@/lib/queries/intern-dashboard';
-import { PageHeader } from '@/components/dashboard/page-header';
 import { XpProgressCard } from '@/components/dashboard/xp-progress-card';
 import { AfterEachQuestCard } from '@/components/intern/after-each-quest-card';
 import { CertificateRewardCard } from '@/components/intern/certificate-reward-card';
@@ -9,6 +8,7 @@ import { InternQuestList } from '@/components/intern/intern-quest-list';
 import { InternStatsRow } from '@/components/intern/intern-stats-row';
 import { ResourcesCard } from '@/components/intern/resources-card';
 import { SubmissionHistorySection } from '@/components/intern/submission-history-section';
+import { TrackHeroHeader } from '@/components/intern/track-hero-header';
 import { TrackSwitcherCard } from '@/components/intern/track-switcher-card';
 import InternLoading from './loading';
 
@@ -18,10 +18,10 @@ async function InternWorkspaceContent() {
 
   return (
     <div className="space-y-10">
-      <PageHeader
-        eyebrow={`Nexlevr Intern Portal · ${profile.track}`}
-        title={`Welcome, ${profile.full_name}`}
-        subtitle="Own it end to end. Track your quests, submit live proof of work, and earn your certificate."
+      <TrackHeroHeader
+        key={profile.track}
+        currentTrack={profile.track}
+        taskCount={progress.totalTasks}
       />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr] lg:gap-10">
@@ -33,7 +33,7 @@ async function InternWorkspaceContent() {
             totalTasks={progress.totalTasks}
             track={profile.track}
           />
-          <TrackSwitcherCard currentTrack={profile.track} />
+          <TrackSwitcherCard key={`switcher-${profile.track}`} currentTrack={profile.track} />
           <AfterEachQuestCard />
           <InternStatsRow progress={progress} />
         </aside>
