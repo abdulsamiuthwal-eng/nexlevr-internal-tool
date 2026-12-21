@@ -19,7 +19,6 @@ async function InternWorkspaceContent() {
   return (
     <div className="space-y-10">
       <TrackHeroHeader
-        key={profile.track}
         currentTrack={profile.track}
         taskCount={progress.totalTasks}
       />
