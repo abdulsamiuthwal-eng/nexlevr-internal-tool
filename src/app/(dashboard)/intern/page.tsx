@@ -1,39 +1,30 @@
 import { Suspense } from 'react';
-import { CheckCircle2, Clock, FolderKanban } from 'lucide-react';
 import { requireRole } from '@/lib/auth/guards';
+import { getInternDashboardData } from '@/lib/queries/intern-dashboard';
+import { getQuestMeta } from '@/lib/quests/metadata';
+import { getActiveTaskId, isTaskUnlocked } from '@/lib/quests/progression';
+import { mapSubmissionsByTaskId } from '@/lib/quests/submission-map';
 import { PageHeader } from '@/components/dashboard/page-header';
-import { StatCard } from '@/components/dashboard/stat-card';
 import { XpProgressCard } from '@/components/dashboard/xp-progress-card';
 import { QuestCard } from '@/components/dashboard/quest-card';
-import { Skeleton } from '@/components/ui/skeleton';
-import type { Task } from '@/types/database';
-
-const PREVIEW_TASKS: Task[] = [
-  {
-    id: 'preview-1',
-    title: 'Nexlevr Internal Tool',
-    description:
-      'Design and ship a full Nexlevr internal tool (task submissions, reviews, and progress per intern) with sign-in, a database, and deployment.',
-    xp: 300,
-    order_index: 1,
-    created_at: '',
-  },
-  {
-    id: 'preview-2',
-    title: 'Speed & Accessibility Audit',
-    description:
-      'Run a full Lighthouse performance and WCAG accessibility audit, fix bottlenecks, and document measurable improvements.',
-    xp: 300,
-    order_index: 2,
-    created_at: '',
-  },
-];
+import { SubmissionMeta } from '@/components/dashboard/submission-meta';
+import { AfterEachQuestCard } from '@/components/intern/after-each-quest-card';
+import { CertificateRewardCard } from '@/components/intern/certificate-reward-card';
+import { InternStatsRow } from '@/components/intern/intern-stats-row';
+import { ResourcesCard } from '@/components/intern/resources-card';
+import { SubmissionHistorySection } from '@/components/intern/submission-history-section';
+import { Badge } from '@/components/ui/badge';
+import InternLoading from './loading';
 
 async function InternWorkspaceContent() {
   const profile = await requireRole('intern');
+  const { tasks, submissions, progress } = await getInternDashboardData(profile);
+
+  const submissionByTask = mapSubmissionsByTaskId(submissions);
+  const activeTaskId = getActiveTaskId(tasks, submissionByTask);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <PageHeader
         eyebrow="Data, Design & Product · AI-Native Full Stack"
         title={`Welcome, ${profile.full_name}`}
@@ -43,64 +34,69 @@ async function InternWorkspaceContent() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr] lg:gap-10">
         <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
           <XpProgressCard
-            earnedXp={0}
-            totalXp={600}
-            approvedCount={0}
-            totalTasks={2}
+            earnedXp={progress.earnedXp}
+            totalXp={progress.totalXp}
+            approvedCount={progress.approvedCount}
+            totalTasks={progress.totalTasks}
             track={profile.track}
           />
-          <div className="grid grid-cols-1 gap-3">
-            <StatCard
-              icon={FolderKanban}
-              label="Assigned"
-              value={2}
-              helper="Advanced track quests"
-            />
-            <StatCard
-              icon={Clock}
-              label="Pending"
-              value={0}
-              helper="Awaiting reviewer"
-            />
-            <StatCard
-              icon={CheckCircle2}
-              label="Approved"
-              value={0}
-              helper="Completed quests"
-            />
-          </div>
+          <AfterEachQuestCard />
+          <InternStatsRow progress={progress} />
         </aside>
 
-        <section className="animate-fade-up-delay space-y-2">
-          <QuestCard
-            task={PREVIEW_TASKS[0]}
-            active
-            winCondition="A deployed tool with sign-in that tracks at least one intern end to end."
+        <section className="animate-fade-up-delay space-y-6">
+          <div>
+            {tasks.map((task) => {
+              const sub = submissionByTask.get(task.id);
+              const unlocked = isTaskUnlocked(task, tasks, submissionByTask);
+              const isActive = task.id === activeTaskId;
+              const meta = getQuestMeta(task.order_index);
+
+              return (
+                <QuestCard
+                  key={task.id}
+                  task={task}
+                  status={sub?.status}
+                  active={isActive}
+                  locked={!unlocked}
+                  winCondition={meta.winCondition}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    {meta.tags.map((tag) => (
+                      <Badge key={tag}>{tag}</Badge>
+                    ))}
+                  </div>
+                  {sub ? (
+                    <div className="mt-4">
+                      <SubmissionMeta
+                        liveUrl={sub.live_url}
+                        repoUrl={sub.repo_url}
+                        updatedAt={sub.updated_at}
+                      />
+                    </div>
+                  ) : null}
+                </QuestCard>
+              );
+            })}
+          </div>
+
+          <CertificateRewardCard
+            approvedCount={progress.approvedCount}
+            totalTasks={progress.totalTasks}
           />
-          <QuestCard
-            task={PREVIEW_TASKS[1]}
-            locked
-            winCondition="Clear Quest 1 to unlock this mission."
-          />
+
+          <SubmissionHistorySection submissions={submissions} />
         </section>
       </div>
+
+      <ResourcesCard />
     </div>
   );
 }
 
 export default function InternPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="space-y-6">
-          <Skeleton className="h-14 w-72" />
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]">
-            <Skeleton className="h-72 w-full" />
-            <Skeleton className="h-80 w-full" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<InternLoading />}>
       <InternWorkspaceContent />
     </Suspense>
   );
