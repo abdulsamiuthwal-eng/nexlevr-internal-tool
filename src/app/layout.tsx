@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Geist_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme/theme-provider';
+import { DarkBackdrop } from '@/components/theme/dark-backdrop';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="nexlevr-dark-silk flex min-h-full flex-col">
+        <DarkBackdrop />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
