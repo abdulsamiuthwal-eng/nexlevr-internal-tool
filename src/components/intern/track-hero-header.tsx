@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   BookOpen,
@@ -38,13 +38,41 @@ export function TrackHeroHeader({
   const [selectedLevel, setSelectedLevel] = useState<TrackLevel>(parsed.level);
   const [saving, setSaving] = useState(false);
 
+  useEffect(() => {
+    setSelectedLevel(parsed.level);
+  }, [parsed.level]);
+
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [pillStyle, setPillStyle] = useState<{
+    left: number;
+    width: number;
+    ready: boolean;
+  }>({ left: 0, width: 0, ready: false });
+
   const trackName = parsed.name;
   const category = getTrackCategory(trackName);
   const levelInfo = TRACK_LEVEL_COPY[selectedLevel];
   const LevelIcon = LEVEL_ICONS[selectedLevel];
+  const activeIndex = TRACK_LEVELS.indexOf(selectedLevel);
+
+  useEffect(() => {
+    function measure() {
+      const el = activeIndex >= 0 ? buttonRefs.current[activeIndex] : null;
+      if (!el) return;
+      setPillStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        ready: true,
+      });
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeIndex, selectedLevel]);
 
   async function handleLevelChange(nextLevel: TrackLevel) {
-    if (nextLevel === selectedLevel || saving) return;
+    if (nextLevel === selectedLevel) return;
+    const prevLevel = selectedLevel;
     setSelectedLevel(nextLevel);
     setSaving(true);
 
@@ -58,10 +86,10 @@ export function TrackHeroHeader({
       if (response.ok) {
         router.refresh();
       } else {
-        setSelectedLevel(parsed.level);
+        setSelectedLevel(prevLevel);
       }
     } catch {
-      setSelectedLevel(parsed.level);
+      setSelectedLevel(prevLevel);
     } finally {
       setSaving(false);
     }
@@ -87,13 +115,18 @@ export function TrackHeroHeader({
           <span>{trackName}</span>
         </span>
         <span>/</span>
-        <span className="font-bold text-[var(--ink)]">{selectedLevel}</span>
+        <span
+          key={selectedLevel}
+          className="animate-level-swap font-bold text-[var(--ink)]"
+        >
+          {selectedLevel}
+        </span>
       </nav>
 
-      {/* Hero Title with glassy icon box */}
-      <div className="space-y-4">
+      {/* Hero Title with smooth level swap */}
+      <div key={selectedLevel} className="animate-level-swap space-y-4">
         <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)] shadow-[var(--card-shadow)] backdrop-blur-xl sm:h-[72px] sm:w-[72px]">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)] shadow-[var(--card-shadow)] backdrop-blur-xl transition-transform duration-300 hover:scale-105 sm:h-[72px] sm:w-[72px]">
             <LevelIcon className="h-7 w-7 sm:h-8 sm:w-8" />
           </div>
 
@@ -119,9 +152,9 @@ export function TrackHeroHeader({
                 <span
                   key={seg}
                   className={cn(
-                    'h-1.5 w-4 rounded-full transition-colors duration-300',
+                    'h-1.5 w-4 rounded-full transition-all duration-300',
                     seg <= levelInfo.segments
-                      ? 'bg-[var(--accent)]'
+                      ? 'bg-[var(--accent)] shadow-[0_0_8px_var(--accent-glow)]'
                       : 'bg-[var(--border-strong)]'
                   )}
                 />
@@ -140,33 +173,47 @@ export function TrackHeroHeader({
         </div>
       </div>
 
-      {/* Full-width glassy Beginner / Intermediate / Advanced / Resources pill bar */}
+      {/* Full-width glassy level switcher pill bar with gliding active thumb */}
       <div
         role="tablist"
         aria-label="Track level switcher"
-        className="flex w-full flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl"
+        className="relative flex w-full flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl"
       >
-        {TRACK_LEVELS.map((level) => {
+        {pillStyle.ready ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-[var(--cta-bg)] shadow-[0_6px_20px_-6px_var(--accent-glow)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              left: `${pillStyle.left}px`,
+              width: `${pillStyle.width}px`,
+            }}
+          />
+        ) : null}
+
+        {TRACK_LEVELS.map((level, idx) => {
           const Icon = LEVEL_ICONS[level];
           const active = level === selectedLevel;
           return (
             <button
               key={level}
+              ref={(node) => {
+                buttonRefs.current[idx] = node;
+              }}
               type="button"
               role="tab"
               aria-selected={active}
-              disabled={saving}
+              aria-busy={active && saving}
               onClick={() => handleLevelChange(level)}
               className={cn(
-                'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all duration-200',
+                'relative z-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors duration-200 active:scale-95',
                 active
-                  ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
-                  : 'text-[var(--ink-muted)] hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]'
+                  ? 'text-[var(--cta-text)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               )}
             >
               <Icon
                 className={cn(
-                  'h-4 w-4',
+                  'h-4 w-4 transition-colors duration-200',
                   active ? 'text-[var(--cta-text)]' : 'text-[var(--accent)]'
                 )}
               />
@@ -178,7 +225,7 @@ export function TrackHeroHeader({
         <button
           type="button"
           onClick={scrollToResources}
-          className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)]"
+          className="relative z-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] active:scale-95"
         >
           <BookOpen className="h-4 w-4 text-[var(--accent)]" />
           <span>Resources</span>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Menu, Settings, X } from 'lucide-react';
@@ -16,7 +16,20 @@ export function Navbar({ profile }: { profile: Profile }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navLinks = getNavLinksForRole(profile.role);
+  const allLinks = [...navLinks, { label: 'Settings', href: '/settings' }];
   const onSettings = pathname.startsWith('/settings');
+
+  const navRef = useRef<HTMLElement>(null);
+  const itemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const [pillStyle, setPillStyle] = useState<{
+    left: number;
+    width: number;
+    ready: boolean;
+  }>({ left: 0, width: 0, ready: false });
+
+  const activeIndex = allLinks.findIndex((item) =>
+    pathname.startsWith(item.href)
+  );
 
   useEffect(() => {
     function onScroll() {
@@ -26,6 +39,21 @@ export function Navbar({ profile }: { profile: Profile }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    function measure() {
+      const el = activeIndex >= 0 ? itemRefs.current[activeIndex] : null;
+      if (!el) return;
+      setPillStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        ready: true,
+      });
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeIndex, pathname]);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
@@ -44,17 +72,34 @@ export function Navbar({ profile }: { profile: Profile }) {
           <NexlevrLogo />
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1 backdrop-blur-2xl lg:flex">
-          {navLinks.map((item) => {
-            const active = pathname.startsWith(item.href);
+        <nav
+          ref={navRef}
+          className="relative hidden items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1 backdrop-blur-2xl lg:flex"
+        >
+          {pillStyle.ready ? (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 top-1 rounded-full bg-[var(--cta-bg)] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                left: `${pillStyle.left}px`,
+                width: `${pillStyle.width}px`,
+              }}
+            />
+          ) : null}
+
+          {allLinks.map((item, idx) => {
+            const active = idx === activeIndex;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                ref={(node) => {
+                  itemRefs.current[idx] = node;
+                }}
                 className={cn(
-                  'rounded-full px-5 py-2 text-[15px] font-medium transition-all duration-150',
+                  'relative z-10 rounded-full px-5 py-2 text-[15px] font-medium transition-colors duration-200',
                   active
-                    ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
+                    ? 'text-[var(--cta-text)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 )}
               >
@@ -62,17 +107,6 @@ export function Navbar({ profile }: { profile: Profile }) {
               </Link>
             );
           })}
-          <Link
-            href="/settings"
-            className={cn(
-              'rounded-full px-5 py-2 text-[15px] font-medium transition-all duration-150',
-              onSettings
-                ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-            )}
-          >
-            Settings
-          </Link>
         </nav>
 
         <div className="flex items-center justify-end gap-2.5">
@@ -125,7 +159,7 @@ export function Navbar({ profile }: { profile: Profile }) {
       </div>
 
       {mobileOpen ? (
-        <div className="mx-auto mt-2 max-w-[1440px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] p-4 shadow-[var(--card-shadow)] backdrop-blur-2xl lg:hidden">
+        <div className="animate-popover-in mx-auto mt-2 max-w-[1440px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] p-4 shadow-[var(--card-shadow)] backdrop-blur-2xl lg:hidden">
           <div className="flex items-center gap-3 pb-3">
             <Avatar
               name={profile.full_name}
@@ -142,7 +176,7 @@ export function Navbar({ profile }: { profile: Profile }) {
             </div>
           </div>
           <nav className="space-y-1 border-t border-[var(--border-subtle)] pt-3">
-            {navLinks.map((item) => (
+            {allLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -152,13 +186,6 @@ export function Navbar({ profile }: { profile: Profile }) {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/settings"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-full px-4 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-tint)]"
-            >
-              Settings
-            </Link>
           </nav>
           <form action="/auth/signout" method="post" className="mt-3 pt-2">
             <button
