@@ -27,12 +27,11 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - `GET /api/tasks` — Authenticated list of Advanced Track quests
 - `GET / POST /api/submissions` — Fetch or create/resubmit quest submissions
 - `GET / PATCH /api/submissions/[id]` — View or edit an unapproved submission
-- `POST /api/auth/demo` — Instant 1-click demo sign-in (`intern` / `reviewer`)
 - `GET /auth/callback` — Supabase auth code exchange
 - `POST /auth/signout` — Sign out and redirect to `/login`
 
 ## Pages
-- `/login` — Sign-in, Sign-up (Intern/Reviewer), and 1-click Demo Access (demo accounts seeded in Supabase Auth)
+- `/login` — Production Supabase Auth (Sign-In, Create Account with searchable 44-track selector & Forgot Password)
 - `/intern` — Live Supabase-backed Intern workspace with Rank/XP card, quest unlock timeline, certificate reward, submission history & resources
 - `/reviewer` — Role-guarded Reviewer console with shared Navbar & KPI overview
 

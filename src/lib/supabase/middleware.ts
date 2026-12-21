@@ -7,7 +7,6 @@ const PUBLIC_PATHS = [
   '/auth/callback',
   '/auth/signout',
   '/api/health',
-  '/api/auth/demo',
 ];
 
 function isPublicPath(pathname: string): boolean {
@@ -49,7 +48,7 @@ export async function updateSession(request: NextRequest) {
 
   if (user && pathname === '/login') {
     const homeUrl = request.nextUrl.clone();
-    homeUrl.pathname = '/intern';
+    homeUrl.pathname = '/';
     return NextResponse.redirect(homeUrl);
   }
 
