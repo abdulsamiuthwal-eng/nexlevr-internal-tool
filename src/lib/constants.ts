@@ -2,6 +2,7 @@ import type { SubmissionStatus } from '@/types/database';
 
 export const APP_NAME = 'Nexlevr Internal Tool';
 export const DEFAULT_TRACK = 'AI-Native Full Stack (Advanced)';
+export const MAX_SUBMISSION_NOTES_LENGTH = 1000;
 
 export const SUBMISSION_STATUS_META: Record<
   SubmissionStatus,
