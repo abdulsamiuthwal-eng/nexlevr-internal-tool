@@ -77,7 +77,12 @@ html[data-theme="dark"] {
   --rank-card-text: #f6efe7;
   --rank-card-border: rgba(255, 255, 255, 0.11);
   --rank-card-shadow: 0 32px 64px -34px rgba(0, 0, 0, 0.8);
-  --footer-bg: linear-gradient(rgba(9, 6, 7, 0.78) 0%, rgba(16, 7, 9, 0.92) 100%);
+  --footer-bg: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(9, 6, 7, 0.4) 38%,
+    rgba(16, 7, 9, 0.9) 100%
+  );
   --footer-dot: rgba(255, 255, 255, 0.065);
   --footer-glow: rgba(225, 29, 46, 0.28);
 }
@@ -124,9 +129,40 @@ body::-webkit-scrollbar,
 .nexlevr-dark-backdrop {
   opacity: 0;
   visibility: hidden;
-  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 48%,
+    rgba(0, 0, 0, 0.65) 70%,
+    rgba(0, 0, 0, 0.16) 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 48%,
+    rgba(0, 0, 0, 0.65) 70%,
+    rgba(0, 0, 0, 0.16) 88%,
+    transparent 100%
+  );
   transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.nexlevr-wave-left {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 16%,
+    black 58%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 16%,
+    black 58%,
+    transparent 100%
+  );
 }
 
 html[data-theme="dark"] .nexlevr-dark-backdrop {
@@ -211,10 +247,9 @@ html[data-theme="light"] .nexlevr-logo-img {
 
 .nexlevr-footer-backdrop {
   background-image:
-    linear-gradient(to bottom, var(--paper) 0%, transparent 18%),
     radial-gradient(24% 48% at 74% 52%, var(--footer-glow), transparent 72%),
     var(--footer-bg);
-  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-size: 100% 100%, 100% 100%;
 }
 
 @keyframes ember-float {

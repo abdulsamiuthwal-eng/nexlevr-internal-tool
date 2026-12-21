@@ -8,7 +8,7 @@ export function DarkBackdrop() {
       <div className="nexlevr-bulb-glow absolute -left-32 -top-36 h-[540px] w-[700px] rounded-full" />
 
       {/* Secondary soft right edge crimson rim */}
-      <div className="nexlevr-rim-glow absolute bottom-4 -right-28 h-[420px] w-[580px] rounded-full" />
+      <div className="nexlevr-rim-glow absolute bottom-28 -right-28 h-[420px] w-[580px] rounded-full" />
 
       {/* Faint architectural vertical & horizontal grid lines */}
       <div className="nexlevr-dark-grid absolute inset-0" />
@@ -17,7 +17,7 @@ export function DarkBackdrop() {
       <svg
         viewBox="0 0 1440 420"
         preserveAspectRatio="xMidYMax slice"
-        className="nexlevr-wave-left absolute bottom-0 left-0 h-[340px] w-full opacity-80"
+        className="nexlevr-wave-left absolute bottom-20 left-0 h-[360px] w-full opacity-80"
       >
         <defs>
           <linearGradient id="crimsonWaveA" x1="0%" y1="0%" x2="100%" y2="0%">
