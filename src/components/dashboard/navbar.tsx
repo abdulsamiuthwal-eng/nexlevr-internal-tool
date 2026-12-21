@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, Settings, X } from 'lucide-react';
 import { NexlevrLogo } from '@/components/brand/nexlevr-logo';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Avatar } from '@/components/ui/avatar';
@@ -16,6 +16,7 @@ export function Navbar({ profile }: { profile: Profile }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navLinks = getNavLinksForRole(profile.role);
+  const onSettings = pathname.startsWith('/settings');
 
   useEffect(() => {
     function onScroll() {
@@ -61,13 +62,44 @@ export function Navbar({ profile }: { profile: Profile }) {
               </Link>
             );
           })}
+          <Link
+            href="/settings"
+            className={cn(
+              'rounded-full px-5 py-2 text-[15px] font-medium transition-all duration-150',
+              onSettings
+                ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
+                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+            )}
+          >
+            Settings
+          </Link>
         </nav>
 
         <div className="flex items-center justify-end gap-2.5">
+          <Link
+            href="/settings"
+            aria-label="Account settings"
+            title="Account settings"
+            className={cn(
+              'group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-150 hover:scale-105 active:scale-95',
+              onSettings
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-contrast)] shadow-[0_6px_20px_-6px_var(--accent-glow)]'
+                : 'border-[var(--border-subtle)] bg-[var(--surface-tint)] text-[var(--ink)] hover:bg-[var(--surface-tint-hover)]'
+            )}
+          >
+            <Settings className="h-[18px] w-[18px] transition-transform duration-300 group-hover:rotate-45" />
+          </Link>
+
           <ThemeToggle />
 
           <div className="hidden items-center gap-2.5 lg:flex">
-            <Avatar name={profile.full_name} role={profile.role} />
+            <Link href="/settings" title={profile.full_name}>
+              <Avatar
+                name={profile.full_name}
+                role={profile.role}
+                avatarUrl={profile.avatar_url}
+              />
+            </Link>
             <form action="/auth/signout" method="post">
               <button
                 type="submit"
@@ -95,7 +127,11 @@ export function Navbar({ profile }: { profile: Profile }) {
       {mobileOpen ? (
         <div className="mx-auto mt-2 max-w-[1440px] rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] p-4 shadow-[var(--card-shadow)] backdrop-blur-2xl lg:hidden">
           <div className="flex items-center gap-3 pb-3">
-            <Avatar name={profile.full_name} role={profile.role} />
+            <Avatar
+              name={profile.full_name}
+              role={profile.role}
+              avatarUrl={profile.avatar_url}
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-[var(--ink)]">
                 {profile.full_name}
@@ -116,6 +152,13 @@ export function Navbar({ profile }: { profile: Profile }) {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/settings"
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-full px-4 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-tint)]"
+            >
+              Settings
+            </Link>
           </nav>
           <form action="/auth/signout" method="post" className="mt-3 pt-2">
             <button
