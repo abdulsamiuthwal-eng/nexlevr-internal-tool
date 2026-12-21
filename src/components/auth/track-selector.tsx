@@ -108,7 +108,7 @@ export function TrackSelector({
           <div
             role="listbox"
             aria-label="Select internship track"
-            className="animate-popover-in absolute left-0 right-0 z-50 mt-1.5 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
+            className="animate-popover-in absolute left-0 right-0 z-[60] mt-1.5 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-[0_24px_60px_-18px_rgba(0,0,0,0.45)] backdrop-blur-2xl"
           >
             <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-3.5 py-2.5">
               <Search className="h-4 w-4 shrink-0 text-[var(--ink-soft)]" />

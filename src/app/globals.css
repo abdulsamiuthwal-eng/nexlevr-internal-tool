@@ -262,6 +262,19 @@ html[data-theme="light"] .nexlevr-logo-img {
   overflow: hidden;
 }
 
+@keyframes reveal-overflow {
+  from {
+    overflow: hidden;
+  }
+  to {
+    overflow: visible;
+  }
+}
+
+.collapsible-grid[data-open="true"] > .collapsible-inner {
+  animation: reveal-overflow 0.38s step-end forwards;
+}
+
 @keyframes popover-in {
   from {
     opacity: 0;

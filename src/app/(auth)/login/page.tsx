@@ -35,8 +35,10 @@ export default function LoginPage({
         <ThemeToggle />
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-        <AuthBrandPanel />
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <div className="lg:sticky lg:top-8">
+          <AuthBrandPanel />
+        </div>
 
         <Card className="animate-fade-up-delay flex flex-col justify-center">
           <CardHeader>
