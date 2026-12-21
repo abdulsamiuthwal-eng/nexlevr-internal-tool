@@ -45,41 +45,46 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
-  --paper: #0d0d0d;
-  --ink: #f2ede4;
-  --ink-muted: rgba(242, 237, 228, 0.68);
-  --ink-soft: rgba(242, 237, 228, 0.48);
-  --surface: #111111;
-  --surface-muted: #0b0b0b;
+  --paper: #090607;
+  --ink: #f5f0eb;
+  --ink-muted: rgba(245, 240, 235, 0.7);
+  --ink-soft: rgba(245, 240, 235, 0.48);
+  --surface: rgba(16, 12, 13, 0.9);
+  --surface-muted: rgba(12, 9, 10, 0.85);
   --surface-tint: rgba(255, 255, 255, 0.055);
   --surface-tint-hover: rgba(255, 255, 255, 0.11);
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.18);
-  --accent: #2dd4bf;
-  --accent-contrast: #0a0a0a;
-  --accent-amber: #ffb347;
-  --accent-ring: rgba(45, 212, 191, 0.45);
-  --accent-glow: rgba(45, 212, 191, 0.35);
+  --accent: #e11d2e;
+  --accent-contrast: #ffffff;
+  --accent-amber: #ff7a45;
+  --accent-ring: rgba(225, 29, 46, 0.48);
+  --accent-glow: rgba(225, 29, 46, 0.45);
   --cta-bg: #f6f3ee;
   --cta-text: #0d0d0d;
-  --nav-glass: rgba(13, 13, 13, 0.68);
-  --card-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
-  --active-quest-bg: linear-gradient(160deg, rgb(16, 33, 31), rgb(11, 11, 11) 60%);
-  --active-quest-shadow: 0 28px 60px -32px rgba(45, 212, 191, 0.25);
-  --win-box-bg: rgba(45, 212, 191, 0.08);
-  --win-box-border: rgba(45, 212, 191, 0.26);
+  --nav-glass: rgba(12, 7, 8, 0.7);
+  --card-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.88);
+  --active-quest-bg: radial-gradient(
+      85% 65% at 100% 0,
+      rgba(225, 29, 46, 0.18),
+      transparent 70%
+    ),
+    linear-gradient(160deg, rgba(30, 12, 15, 0.92), rgba(11, 8, 9, 0.94) 62%);
+  --active-quest-shadow: 0 28px 64px -32px rgba(225, 29, 46, 0.34);
+  --win-box-bg: rgba(225, 29, 46, 0.1);
+  --win-box-border: rgba(225, 29, 46, 0.3);
   --rank-card-bg: radial-gradient(
-      90% 70% at 0 0,
-      rgba(45, 212, 191, 0.18),
+      95% 75% at 0 0,
+      rgba(225, 29, 46, 0.34),
       transparent 65%
     ),
-    linear-gradient(160deg, #141414, #0c0c0c 70%);
-  --rank-card-text: #f2ede4;
-  --rank-card-border: rgba(45, 212, 191, 0.28);
-  --rank-card-shadow: 0 30px 60px -35px rgba(0, 0, 0, 0.9);
-  --footer-bg: linear-gradient(#080808 0%, #0e0909 100%);
-  --footer-dot: rgba(255, 255, 255, 0.07);
-  --footer-glow: rgba(229, 50, 43, 0.22);
+    linear-gradient(160deg, #1b0d10, #0c0809 72%);
+  --rank-card-text: #f6efe7;
+  --rank-card-border: rgba(225, 29, 46, 0.3);
+  --rank-card-shadow: 0 32px 64px -34px rgba(180, 15, 30, 0.42);
+  --footer-bg: linear-gradient(rgba(9, 6, 7, 0.78) 0%, rgba(16, 7, 9, 0.92) 100%);
+  --footer-dot: rgba(255, 255, 255, 0.065);
+  --footer-glow: rgba(225, 29, 46, 0.28);
 }
 
 @theme inline {
@@ -104,16 +109,82 @@ body {
   position: relative;
 }
 
-html[data-theme="dark"] .nexlevr-dark-silk::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(50% 40% at 15% 15%, rgba(229, 50, 43, 0.14), transparent 70%),
-    radial-gradient(45% 40% at 85% 30%, rgba(45, 212, 191, 0.08), transparent 70%),
-    radial-gradient(55% 45% at 50% 95%, rgba(168, 33, 26, 0.12), transparent 70%);
+.nexlevr-dark-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+html[data-theme="dark"] .nexlevr-dark-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nexlevr-bulb-glow {
+  background: radial-gradient(
+    ellipse at 32% 28%,
+    rgba(255, 28, 52, 0.72) 0%,
+    rgba(196, 14, 34, 0.42) 26%,
+    rgba(104, 8, 19, 0.18) 54%,
+    transparent 76%
+  );
+  filter: blur(52px);
+  animation: bulb-breathe 9s ease-in-out infinite;
+}
+
+.nexlevr-rim-glow {
+  background: radial-gradient(
+    ellipse at 70% 70%,
+    rgba(225, 29, 46, 0.34) 0%,
+    rgba(120, 10, 22, 0.14) 42%,
+    transparent 72%
+  );
+  filter: blur(60px);
+  animation: bulb-breathe 12s ease-in-out infinite reverse;
+}
+
+.nexlevr-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 35%,
+    black 25%,
+    transparent 85%
+  );
+}
+
+.nexlevr-wave-ribbon {
+  animation: wave-drift 14s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.nexlevr-wave-ribbon-slow {
+  animation: wave-drift 20s ease-in-out infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes bulb-breathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06) translate3d(12px, 8px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translateY(0px) scaleX(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-14px) scaleX(1.03);
+    opacity: 1;
+  }
 }
 
 .nexlevr-footer-backdrop {

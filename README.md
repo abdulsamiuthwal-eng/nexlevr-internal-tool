@@ -8,7 +8,7 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - **Reviewer Dashboard:** View all interns, inspect submitted work, leave review feedback, and approve or request revisions.
 - **Multi-Track Support:** Supports all **44 official Nexlevr internship tracks** across 6 categories and 3 levels (`Beginner`, `Intermediate`, `Advanced`), selectable during Sign-Up and switchable anytime via `PATCH /api/profile/track`.
 - **Database & Deployment:** Backed by Supabase (PostgreSQL + Auth) and deployed on Vercel.
-- **Design System:** Nexlevr-inspired Light (`#f6f3ee` + `#d7372a`) & Dark (`#0d0d0d` + `#2dd4bf` + ambient red silk glow) themes with `Space Grotesk`, floating frosted-glass pill navbar, espresso Rank/XP card, timeline quest rail, and dot-grid glowing footer.
+- **Design System:** Nexlevr-inspired Light (`#f6f3ee` + `#d7372a`) & Dark (`#090607` + blood-red `#e11d2e` / coral `#ff7a45`, top-left bulb spotlight, faint grid, and animated silk waveforms) themes with `Space Grotesk`, floating frosted-glass pill navbar, espresso Rank/XP card, timeline quest rail, and dot-grid glowing footer.
 
 ## Local Setup
 1. Install dependencies: 
