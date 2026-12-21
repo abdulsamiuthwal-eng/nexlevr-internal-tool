@@ -53,7 +53,7 @@ export function TrackTab({ profile }: { profile: Profile }) {
   }
 
   return (
-    <Card className="animate-form-swap">
+    <Card>
       <CardHeader>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Program Assignment
@@ -66,7 +66,7 @@ export function TrackTab({ profile }: { profile: Profile }) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-5">
+      <CardContent className="settings-stagger space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--paper)]/70 p-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
