@@ -115,3 +115,29 @@ export function parseTrackLabel(raw: string): {
   }
   return { name: DEFAULT_TRACK_NAME, level: DEFAULT_TRACK_LEVEL };
 }
+
+export function getTrackCategory(trackName: string): string {
+  const group = NEXLEVR_TRACK_GROUPS.find((g) => g.tracks.includes(trackName));
+  return group ? group.category : 'AI, Engineering & Automation';
+}
+
+export const TRACK_LEVEL_COPY: Record<
+  TrackLevel,
+  { subtitle: string; segments: number }
+> = {
+  Beginner: {
+    subtitle:
+      'Start strong. Guided foundations you build, test, and ship step by step.',
+    segments: 1,
+  },
+  Intermediate: {
+    subtitle:
+      'Level up fast. Practical multi-part systems you architect and deploy.',
+    segments: 2,
+  },
+  Advanced: {
+    subtitle:
+      'Own it end to end. Bigger projects you design, run and present like a professional.',
+    segments: 3,
+  },
+};
