@@ -9,6 +9,7 @@ import { InternQuestList } from '@/components/intern/intern-quest-list';
 import { InternStatsRow } from '@/components/intern/intern-stats-row';
 import { ResourcesCard } from '@/components/intern/resources-card';
 import { SubmissionHistorySection } from '@/components/intern/submission-history-section';
+import { TrackSwitcherCard } from '@/components/intern/track-switcher-card';
 import InternLoading from './loading';
 
 async function InternWorkspaceContent() {
@@ -18,7 +19,7 @@ async function InternWorkspaceContent() {
   return (
     <div className="space-y-10">
       <PageHeader
-        eyebrow="Data, Design & Product · AI-Native Full Stack"
+        eyebrow={`Nexlevr Intern Portal · ${profile.track}`}
         title={`Welcome, ${profile.full_name}`}
         subtitle="Own it end to end. Track your quests, submit live proof of work, and earn your certificate."
       />
@@ -32,6 +33,7 @@ async function InternWorkspaceContent() {
             totalTasks={progress.totalTasks}
             track={profile.track}
           />
+          <TrackSwitcherCard currentTrack={profile.track} />
           <AfterEachQuestCard />
           <InternStatsRow progress={progress} />
         </aside>
