@@ -49,12 +49,12 @@ html[data-theme="dark"] {
   --ink: #f5f0eb;
   --ink-muted: rgba(245, 240, 235, 0.7);
   --ink-soft: rgba(245, 240, 235, 0.48);
-  --surface: rgba(16, 12, 13, 0.9);
-  --surface-muted: rgba(12, 9, 10, 0.85);
-  --surface-tint: rgba(255, 255, 255, 0.055);
-  --surface-tint-hover: rgba(255, 255, 255, 0.11);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --surface: rgba(15, 13, 14, 0.56);
+  --surface-muted: rgba(13, 11, 12, 0.5);
+  --surface-tint: rgba(255, 255, 255, 0.045);
+  --surface-tint-hover: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
   --accent: #e11d2e;
   --accent-contrast: #ffffff;
   --accent-amber: #ff7a45;
@@ -62,26 +62,21 @@ html[data-theme="dark"] {
   --accent-glow: rgba(225, 29, 46, 0.45);
   --cta-bg: #f6f3ee;
   --cta-text: #0d0d0d;
-  --nav-glass: rgba(12, 7, 8, 0.7);
-  --card-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.88);
-  --active-quest-bg: radial-gradient(
-      85% 65% at 100% 0,
-      rgba(225, 29, 46, 0.18),
-      transparent 70%
-    ),
-    linear-gradient(160deg, rgba(30, 12, 15, 0.92), rgba(11, 8, 9, 0.94) 62%);
+  --nav-glass: rgba(12, 7, 8, 0.62);
+  --card-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  --active-quest-bg: linear-gradient(155deg, rgba(28, 16, 18, 0.64), rgba(11, 9, 10, 0.72) 60%);
   --active-quest-shadow: 0 28px 64px -32px rgba(225, 29, 46, 0.34);
   --win-box-bg: rgba(225, 29, 46, 0.1);
   --win-box-border: rgba(225, 29, 46, 0.3);
   --rank-card-bg: radial-gradient(
       95% 75% at 0 0,
-      rgba(225, 29, 46, 0.34),
+      rgba(225, 29, 46, 0.24),
       transparent 65%
     ),
-    linear-gradient(160deg, #1b0d10, #0c0809 72%);
+    linear-gradient(160deg, rgba(24, 15, 17, 0.66), rgba(12, 9, 10, 0.72) 72%);
   --rank-card-text: #f6efe7;
-  --rank-card-border: rgba(225, 29, 46, 0.3);
-  --rank-card-shadow: 0 32px 64px -34px rgba(180, 15, 30, 0.42);
+  --rank-card-border: rgba(255, 255, 255, 0.11);
+  --rank-card-shadow: 0 32px 64px -34px rgba(0, 0, 0, 0.8);
   --footer-bg: linear-gradient(rgba(9, 6, 7, 0.78) 0%, rgba(16, 7, 9, 0.92) 100%);
   --footer-dot: rgba(255, 255, 255, 0.065);
   --footer-glow: rgba(225, 29, 46, 0.28);
