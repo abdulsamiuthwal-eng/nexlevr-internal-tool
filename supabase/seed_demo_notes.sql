@@ -1,0 +1,6 @@
+-- Reference notes for demo accounts configured in Supabase Auth
+-- Demo Intern:    intern.demo@nexlevr.local   (role: 'intern')
+-- Demo Reviewer:  reviewer.demo@nexlevr.local (role: 'reviewer')
+-- Profiles are automatically created by the public.handle_new_user() trigger.
+-- Verify active rows with:
+-- select id, full_name, email, role from public.profiles order by role;
