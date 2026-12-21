@@ -23,7 +23,7 @@ export function AuthBrandPanel() {
 
         <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--accent-amber)]">
           <Sparkles className="h-3.5 w-3.5" />
-          <span>AI-Native Full Stack · Advanced</span>
+          <span>Intern Portal · 44 Tracks · 3 Levels</span>
         </div>
 
         <h1 className="mt-5 text-[clamp(34px,4vw,52px)] font-bold leading-[1.02] tracking-[-0.045em]">
