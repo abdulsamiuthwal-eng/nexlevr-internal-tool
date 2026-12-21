@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { requireAuth } from '@/lib/auth/guards';
 import { DashboardShell } from '@/components/dashboard/dashboard-shell';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -8,6 +9,7 @@ async function AuthenticatedShell({
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
   const profile = await requireAuth();
   return <DashboardShell profile={profile}>{children}</DashboardShell>;
 }
