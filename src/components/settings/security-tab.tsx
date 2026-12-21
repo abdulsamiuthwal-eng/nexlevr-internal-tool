@@ -81,7 +81,7 @@ export function SecurityTab({ profile }: { profile: Profile }) {
   }
 
   return (
-    <Card className="animate-form-swap">
+    <Card>
       <CardHeader>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Account Security
@@ -92,7 +92,7 @@ export function SecurityTab({ profile }: { profile: Profile }) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="settings-stagger space-y-6">
         {error ? <Alert variant="error">{error}</Alert> : null}
         {success ? <Alert variant="success">{success}</Alert> : null}
 

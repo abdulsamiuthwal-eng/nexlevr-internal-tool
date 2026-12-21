@@ -98,7 +98,7 @@ export function NotificationsTab({ profile }: { profile: Profile }) {
   }
 
   return (
-    <Card className="animate-form-swap">
+    <Card>
       <CardHeader>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Alerts &amp; Visibility
@@ -109,7 +109,7 @@ export function NotificationsTab({ profile }: { profile: Profile }) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-4">
+      <CardContent className="settings-stagger space-y-4">
         {error ? <Alert variant="error">{error}</Alert> : null}
         {success ? <Alert variant="success">{success}</Alert> : null}
 

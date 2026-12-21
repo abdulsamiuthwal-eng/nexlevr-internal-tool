@@ -39,7 +39,7 @@ export function AppearanceTab() {
   }
 
   return (
-    <Card className="animate-form-swap">
+    <Card>
       <CardHeader>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Personalization
@@ -50,7 +50,7 @@ export function AppearanceTab() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <CardContent className="settings-stagger grid grid-cols-1 gap-4 sm:grid-cols-2">
         {THEMES.map((option) => {
           const active = theme === option.id;
           return (

@@ -113,7 +113,7 @@ export function ProfileTab({ profile }: { profile: Profile }) {
   }
 
   return (
-    <Card className="animate-form-swap">
+    <Card>
       <CardHeader>
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
           Public Identity
@@ -125,7 +125,7 @@ export function ProfileTab({ profile }: { profile: Profile }) {
       </CardHeader>
 
       <CardContent>
-        <form onSubmit={handleSave} className="space-y-6">
+        <form onSubmit={handleSave} className="settings-stagger space-y-6">
           {error ? <Alert variant="error">{error}</Alert> : null}
           {success ? <Alert variant="success">{success}</Alert> : null}
 
