@@ -30,12 +30,12 @@ export default function LoginPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   return (
-    <main className="relative z-10 flex min-h-screen flex-col px-4 py-8 sm:px-6 lg:px-8">
-      <div className="mx-auto mb-6 flex w-full max-w-5xl justify-end">
+    <main className="relative z-10 flex min-h-screen flex-col justify-center px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto mb-4 flex w-full max-w-5xl justify-end">
         <ThemeToggle />
       </div>
 
-      <div className="mx-auto grid w-full max-w-5xl flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
         <AuthBrandPanel />
 
         <Card className="animate-fade-up-delay flex flex-col justify-center">

@@ -1,4 +1,5 @@
 import { ProgressBar } from '@/components/ui/progress-bar';
+import { getRankInfo } from '@/lib/quests/rank';
 
 interface XpProgressCardProps {
   earnedXp: number;
@@ -15,9 +16,7 @@ export function XpProgressCard({
   totalTasks,
   track,
 }: XpProgressCardProps) {
-  const rank =
-    earnedXp >= 600 ? 'Pro' : earnedXp >= 300 ? 'Builder' : 'Rookie';
-  const level = earnedXp >= 600 ? 3 : earnedXp >= 300 ? 2 : 1;
+  const rankInfo = getRankInfo(earnedXp, totalXp);
   const remaining = Math.max(0, totalXp - earnedXp);
 
   return (
@@ -32,9 +31,11 @@ export function XpProgressCard({
         }}
       >
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] opacity-65">
-          Level {level}
+          Level {rankInfo.level}
         </p>
-        <h2 className="mt-1 text-3xl font-bold tracking-[-0.03em]">{rank}</h2>
+        <h2 className="mt-1 text-3xl font-bold tracking-[-0.03em]">
+          {rankInfo.title}
+        </h2>
         <p className="mt-1 text-sm font-bold opacity-85">{earnedXp} XP</p>
 
         <div className="mt-5">

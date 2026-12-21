@@ -29,8 +29,8 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 - `POST /auth/signout` — Sign out and redirect to `/login`
 
 ## Pages
-- `/login` — Sign-in, Sign-up (Intern/Reviewer), and 1-click Demo Access
-- `/intern` — Role-guarded Intern workspace with shared Navbar, XP progress card & KPIs
+- `/login` — Sign-in, Sign-up (Intern/Reviewer), and 1-click Demo Access (demo accounts seeded in Supabase Auth)
+- `/intern` — Live Supabase-backed Intern workspace with Rank/XP card, quest unlock timeline, certificate reward, submission history & resources
 - `/reviewer` — Role-guarded Reviewer console with shared Navbar & KPI overview
 
 ## Folder Structure

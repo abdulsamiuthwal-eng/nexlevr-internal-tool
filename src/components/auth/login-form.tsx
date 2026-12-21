@@ -137,10 +137,13 @@ export function LoginForm({ initialError }: { initialError?: string }) {
               onChange={(e) => setFullName(e.target.value)}
               required
             />
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <div className="space-y-1.5" role="group" aria-labelledby="role-group-label">
+              <p
+                id="role-group-label"
+                className="block text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+              >
                 Role
-              </label>
+              </p>
               <div className="grid grid-cols-2 gap-2">
                 {(['intern', 'reviewer'] as UserRole[]).map((option) => (
                   <button
@@ -165,6 +168,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
           id="email"
           type="email"
           label="Email"
+          autoComplete="email"
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -175,6 +179,7 @@ export function LoginForm({ initialError }: { initialError?: string }) {
           id="password"
           type="password"
           label="Password"
+          autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
           placeholder="••••••••"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
