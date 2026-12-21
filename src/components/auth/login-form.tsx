@@ -8,6 +8,13 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DemoLoginButtons } from './demo-login-buttons';
+import { TrackSelector } from './track-selector';
+import {
+  DEFAULT_TRACK_LEVEL,
+  DEFAULT_TRACK_NAME,
+  formatTrackLabel,
+  type TrackLevel,
+} from '@/lib/tracks';
 import type { UserRole } from '@/types/database';
 
 export function LoginForm({ initialError }: { initialError?: string }) {
@@ -17,6 +24,8 @@ export function LoginForm({ initialError }: { initialError?: string }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<UserRole>('intern');
+  const [trackName, setTrackName] = useState(DEFAULT_TRACK_NAME);
+  const [trackLevel, setTrackLevel] = useState<TrackLevel>(DEFAULT_TRACK_LEVEL);
   const [error, setError] = useState(initialError ?? '');
   const [success, setSuccess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -67,6 +76,10 @@ export function LoginForm({ initialError }: { initialError?: string }) {
         data: {
           full_name: fullName.trim() || email.split('@')[0],
           role,
+          track:
+            role === 'intern'
+              ? formatTrackLabel(trackName, trackLevel)
+              : 'Reviewer (All Tracks)',
         },
       },
     });
@@ -161,6 +174,15 @@ export function LoginForm({ initialError }: { initialError?: string }) {
                 ))}
               </div>
             </div>
+            {role === 'intern' ? (
+              <TrackSelector
+                idPrefix="signup"
+                trackName={trackName}
+                trackLevel={trackLevel}
+                onTrackNameChange={setTrackName}
+                onTrackLevelChange={setTrackLevel}
+              />
+            ) : null}
           </>
         ) : null}
 
