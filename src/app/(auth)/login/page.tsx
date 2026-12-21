@@ -42,7 +42,7 @@ export default function LoginPage({
           <CardHeader>
             <CardTitle>Welcome back</CardTitle>
             <CardDescription>
-              Sign in as an Intern or Reviewer, or use instant demo access.
+              Sign in with your account or create a new Intern or Reviewer profile.
             </CardDescription>
           </CardHeader>
           <CardContent>
