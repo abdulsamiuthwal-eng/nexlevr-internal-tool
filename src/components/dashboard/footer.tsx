@@ -4,20 +4,45 @@ import Image from 'next/image';
 import { ArrowUp, Mail } from 'lucide-react';
 
 const EMBERS = [
-  { left: '12%', top: '28%', size: 3, color: '#ff7a45', fx: '8px', fy: '-14px', dur: '7s', delay: '0s' },
-  { left: '22%', top: '62%', size: 2.5, color: '#e11d2e', fx: '-6px', fy: '-12px', dur: '9s', delay: '1.2s' },
-  { left: '29%', top: '44%', size: 4, color: '#ffb347', fx: '5px', fy: '-18px', dur: '8s', delay: '0.5s' },
-  { left: '36%', top: '76%', size: 3, color: '#ff5c45', fx: '-8px', fy: '-10px', dur: '10s', delay: '2s' },
-  { left: '42%', top: '22%', size: 2.5, color: '#ffb347', fx: '6px', fy: '-15px', dur: '7.5s', delay: '0.8s' },
-  { left: '48%', top: '68%', size: 3, color: '#e11d2e', fx: '-5px', fy: '-12px', dur: '11s', delay: '1.6s' },
-  { left: '56%', top: '34%', size: 2.5, color: '#ff7a45', fx: '9px', fy: '-16px', dur: '8.5s', delay: '0.3s' },
-  { left: '61%', top: '80%', size: 4, color: '#ffb347', fx: '-6px', fy: '-14px', dur: '9.5s', delay: '2.4s' },
-  { left: '68%', top: '26%', size: 3, color: '#e11d2e', fx: '7px', fy: '-12px', dur: '7.2s', delay: '1s' },
-  { left: '74%', top: '60%', size: 3.5, color: '#ff7a45', fx: '-8px', fy: '-18px', dur: '10.5s', delay: '0.6s' },
-  { left: '84%', top: '24%', size: 4, color: '#ffb347', fx: '6px', fy: '-14px', dur: '8.2s', delay: '1.8s' },
-  { left: '89%', top: '70%', size: 3, color: '#e11d2e', fx: '-5px', fy: '-16px', dur: '9.2s', delay: '0.2s' },
-  { left: '94%', top: '42%', size: 3, color: '#ffb347', fx: '-7px', fy: '-12px', dur: '7.8s', delay: '1.4s' },
-  { left: '16%', top: '82%', size: 2.5, color: '#ff7a45', fx: '5px', fy: '-10px', dur: '10s', delay: '2.1s' },
+  { left: '4%', top: '34%', size: 2, color: '#ff7a45', fx: '5px', fy: '-10px', dur: '8s', delay: '0.2s' },
+  { left: '8%', top: '68%', size: 2.5, color: '#ffb347', fx: '-4px', fy: '-12px', dur: '9.5s', delay: '1.1s' },
+  { left: '12%', top: '28%', size: 2.5, color: '#ff7a45', fx: '8px', fy: '-14px', dur: '7s', delay: '0s' },
+  { left: '15%', top: '82%', size: 2, color: '#e11d2e', fx: '5px', fy: '-10px', dur: '10s', delay: '2.1s' },
+  { left: '19%', top: '52%', size: 3, color: '#ffb347', fx: '-6px', fy: '-13px', dur: '8.6s', delay: '0.7s' },
+  { left: '22%', top: '64%', size: 2, color: '#e11d2e', fx: '-6px', fy: '-12px', dur: '9s', delay: '1.2s' },
+  { left: '25%', top: '36%', size: 3, color: '#ffb347', fx: '4px', fy: '-15px', dur: '7.4s', delay: '1.9s' },
+  { left: '28%', top: '22%', size: 2, color: '#e11d2e', fx: '6px', fy: '-11px', dur: '9.2s', delay: '0.4s' },
+  { left: '31%', top: '42%', size: 3.5, color: '#ffb347', fx: '5px', fy: '-16px', dur: '8s', delay: '0.5s' },
+  { left: '33%', top: '84%', size: 2.5, color: '#ff7a45', fx: '-7px', fy: '-11px', dur: '10.4s', delay: '1.5s' },
+  { left: '36%', top: '76%', size: 2.5, color: '#ff5c45', fx: '-8px', fy: '-10px', dur: '10s', delay: '2s' },
+  { left: '39%', top: '26%', size: 2, color: '#ff7a45', fx: '5px', fy: '-12px', dur: '7.9s', delay: '0.9s' },
+  { left: '41%', top: '56%', size: 2.5, color: '#e11d2e', fx: '-5px', fy: '-14px', dur: '8.8s', delay: '1.7s' },
+  { left: '44%', top: '88%', size: 2, color: '#ffb347', fx: '6px', fy: '-9px', dur: '9.6s', delay: '0.3s' },
+  { left: '46%', top: '30%', size: 3, color: '#ffb347', fx: '-4px', fy: '-15px', dur: '7.6s', delay: '2.2s' },
+  { left: '48%', top: '68%', size: 2.5, color: '#e11d2e', fx: '-5px', fy: '-12px', dur: '11s', delay: '1.6s' },
+  { left: '51%', top: '48%', size: 2, color: '#ff7a45', fx: '7px', fy: '-13px', dur: '8.3s', delay: '0.6s' },
+  { left: '54%', top: '82%', size: 3, color: '#ffb347', fx: '-6px', fy: '-14px', dur: '9.8s', delay: '1.3s' },
+  { left: '56%', top: '34%', size: 2, color: '#ff7a45', fx: '9px', fy: '-16px', dur: '8.5s', delay: '0.3s' },
+  { left: '58%', top: '62%', size: 2.5, color: '#e11d2e', fx: '-5px', fy: '-11px', dur: '10.1s', delay: '2.5s' },
+  { left: '61%', top: '80%', size: 3.5, color: '#ffb347', fx: '-6px', fy: '-14px', dur: '9.5s', delay: '2.4s' },
+  { left: '63%', top: '24%', size: 2, color: '#ff7a45', fx: '6px', fy: '-12px', dur: '7.7s', delay: '0.8s' },
+  { left: '65%', top: '52%', size: 3, color: '#e11d2e', fx: '-7px', fy: '-15px', dur: '9.1s', delay: '1.4s' },
+  { left: '67%', top: '90%', size: 2.5, color: '#ffb347', fx: '4px', fy: '-10px', dur: '8.9s', delay: '0.1s' },
+  { left: '69%', top: '28%', size: 2.5, color: '#e11d2e', fx: '7px', fy: '-12px', dur: '7.2s', delay: '1s' },
+  { left: '72%', top: '72%', size: 2, color: '#ff7a45', fx: '-6px', fy: '-13px', dur: '10.3s', delay: '1.8s' },
+  { left: '74%', top: '60%', size: 3, color: '#ff7a45', fx: '-8px', fy: '-18px', dur: '10.5s', delay: '0.6s' },
+  { left: '77%', top: '18%', size: 2, color: '#ffb347', fx: '5px', fy: '-11px', dur: '8.4s', delay: '2.3s' },
+  { left: '79%', top: '86%', size: 2.5, color: '#e11d2e', fx: '-5px', fy: '-12px', dur: '9.3s', delay: '0.5s' },
+  { left: '82%', top: '38%', size: 3, color: '#ffb347', fx: '6px', fy: '-14px', dur: '7.5s', delay: '1.2s' },
+  { left: '85%', top: '24%', size: 3.5, color: '#ffb347', fx: '6px', fy: '-14px', dur: '8.2s', delay: '1.8s' },
+  { left: '88%', top: '66%', size: 2.5, color: '#e11d2e', fx: '-5px', fy: '-16px', dur: '9.2s', delay: '0.2s' },
+  { left: '91%', top: '30%', size: 2, color: '#ff7a45', fx: '-6px', fy: '-11px', dur: '8.1s', delay: '1.6s' },
+  { left: '93%', top: '80%', size: 3, color: '#ffb347', fx: '-4px', fy: '-13px', dur: '9.7s', delay: '0.9s' },
+  { left: '96%', top: '48%', size: 2.5, color: '#ff7a45', fx: '-7px', fy: '-12px', dur: '7.8s', delay: '1.4s' },
+  { left: '6%', top: '88%', size: 2, color: '#ff7a45', fx: '4px', fy: '-9px', dur: '10.6s', delay: '1.9s' },
+  { left: '49%', top: '16%', size: 2, color: '#e11d2e', fx: '5px', fy: '-10px', dur: '8.7s', delay: '0.4s' },
+  { left: '60%', top: '44%', size: 2, color: '#ffb347', fx: '6px', fy: '-12px', dur: '7.3s', delay: '1.1s' },
+  { left: '86%', top: '84%', size: 2, color: '#ff7a45', fx: '-5px', fy: '-10px', dur: '9.9s', delay: '2.2s' },
 ];
 
 const LEGAL_LINKS = [
@@ -57,8 +82,8 @@ function WhatsAppIcon() {
 
 export function NexlevrFooter() {
   return (
-    <footer className="nexlevr-footer-backdrop relative z-10 mt-20 overflow-hidden border-t border-[var(--border-subtle)] px-6 pb-8 pt-20 sm:px-10">
-      {/* Ambient floating embers */}
+    <footer className="nexlevr-footer-backdrop relative z-10 mt-16 overflow-hidden px-5 pb-6 pt-36 sm:px-8 sm:pt-44">
+      {/* Ambient floating ember stars */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {EMBERS.map((e, idx) => (
           <span
@@ -71,7 +96,7 @@ export function NexlevrFooter() {
                 width: `${e.size}px`,
                 height: `${e.size}px`,
                 backgroundColor: e.color,
-                boxShadow: `0 0 8px 2px ${e.color}`,
+                boxShadow: `0 0 7px 2px ${e.color}`,
                 '--fx': e.fx,
                 '--fy': e.fy,
                 '--dur': e.dur,
@@ -82,16 +107,16 @@ export function NexlevrFooter() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-[1280px]">
+      <div className="relative w-full">
         <div className="flex flex-col items-start justify-between gap-12 lg:flex-row lg:items-center">
           {/* Left column */}
           <div className="relative max-w-xl pl-5 sm:pl-6">
             <span
               aria-hidden="true"
-              className="absolute left-0 top-1 h-20 w-[2px] rounded-full bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent"
+              className="absolute left-0 top-1 h-24 w-[2px] rounded-full bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent opacity-80"
             />
 
-            <h2 className="text-[clamp(28px,3.2vw,42px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
+            <h2 className="text-[clamp(30px,3.2vw,42px)] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
               We turn AI into{' '}
               <span className="text-[var(--accent)]">
                 business
@@ -155,23 +180,23 @@ export function NexlevrFooter() {
           </div>
 
           {/* Right column: chained red anchor emblem */}
-          <div className="relative mx-auto flex h-60 w-60 shrink-0 items-center justify-center lg:mx-0 lg:mr-8 lg:h-72 lg:w-72">
+          <div className="relative mx-auto flex h-56 w-56 shrink-0 items-center justify-center lg:mx-0 lg:mr-[14%] lg:h-64 lg:w-64">
             <div
               aria-hidden="true"
-              className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,60,30,0.28)_0%,rgba(225,29,46,0.12)_45%,transparent_75%)] blur-2xl"
+              className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,60,30,0.32)_0%,rgba(225,29,46,0.12)_48%,transparent_76%)] blur-2xl"
             />
             <Image
               src="/nexlevr-anchor.png"
               alt="Nexlevr Anchor Emblem"
-              width={240}
-              height={294}
-              className="relative h-48 w-auto object-contain drop-shadow-[0_12px_32px_rgba(225,29,46,0.45)] lg:h-60"
+              width={210}
+              height={258}
+              className="relative h-48 w-auto object-contain drop-shadow-[0_10px_28px_rgba(225,29,46,0.45)] lg:h-56"
             />
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-[13px] font-medium text-[var(--ink-muted)]">
+        {/* Bottom bar (no horizontal divider line) */}
+        <div className="mt-24 flex flex-wrap items-center justify-between gap-4 text-[13px] font-medium text-[var(--ink-muted)]">
           <p>© 2026 Nexlevr. Building what’s next.</p>
           <button
             type="button"

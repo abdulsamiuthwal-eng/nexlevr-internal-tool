@@ -199,10 +199,10 @@ html[data-theme="light"] .nexlevr-logo-img {
 
 .nexlevr-footer-backdrop {
   background-image:
-    radial-gradient(var(--footer-dot) 1px, transparent 1px),
-    radial-gradient(45% 70% at 78% 55%, var(--footer-glow), transparent 70%),
+    linear-gradient(to bottom, var(--paper) 0%, transparent 18%),
+    radial-gradient(24% 48% at 74% 52%, var(--footer-glow), transparent 72%),
     var(--footer-bg);
-  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 100% 100%;
 }
 
 @keyframes ember-float {
