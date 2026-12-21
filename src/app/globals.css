@@ -200,9 +200,24 @@ html[data-theme="light"] .nexlevr-logo-img {
 .nexlevr-footer-backdrop {
   background-image:
     radial-gradient(var(--footer-dot) 1px, transparent 1px),
-    radial-gradient(60% 80% at 50% 100%, var(--footer-glow), transparent 70%),
+    radial-gradient(45% 70% at 78% 55%, var(--footer-glow), transparent 70%),
     var(--footer-bg);
-  background-size: 22px 22px, 100% 100%, 100% 100%;
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
+
+@keyframes ember-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(var(--fx, 6px), var(--fy, -14px), 0);
+    opacity: 0.9;
+  }
+}
+
+.nexlevr-ember {
+  animation: ember-float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
 }
 
 @keyframes fade-up {
