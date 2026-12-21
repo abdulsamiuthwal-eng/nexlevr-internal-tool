@@ -96,6 +96,8 @@ html {
   scroll-behavior: smooth;
   background-color: var(--paper);
   color: var(--ink);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -103,6 +105,21 @@ body {
   color: var(--ink);
   font-family: var(--font-space-grotesk), Arial, Helvetica, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .nexlevr-dark-silk {
