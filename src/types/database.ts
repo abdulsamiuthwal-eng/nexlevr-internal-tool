@@ -44,7 +44,18 @@ export interface Submission {
 
 export interface SubmissionWithDetails extends Submission {
   task?: Pick<Task, 'id' | 'title' | 'xp' | 'order_index'>;
-  intern?: Pick<Profile, 'id' | 'full_name' | 'email' | 'track'>;
+  intern?: Pick<
+    Profile,
+    | 'id'
+    | 'full_name'
+    | 'email'
+    | 'track'
+    | 'avatar_url'
+    | 'github_url'
+    | 'linkedin_url'
+    | 'portfolio_url'
+    | 'public_profile'
+  >;
 }
 
 export interface InternProgress {
@@ -65,4 +76,24 @@ export interface InternDashboardData {
   tasks: Task[];
   submissions: SubmissionWithDetails[];
   progress: InternProgress;
+}
+
+export type ReviewQueueFilter = 'all' | SubmissionStatus;
+
+export interface ReviewerSummary {
+  totalInterns: number;
+  totalSubmissions: number;
+  pendingCount: number;
+  approvedCount: number;
+  needsRevisionCount: number;
+  reviewedCount: number;
+}
+
+export interface ReviewerDashboardData {
+  profile: Profile;
+  interns: Profile[];
+  tasks: Task[];
+  submissions: SubmissionWithDetails[];
+  internProgressList: InternProgress[];
+  summary: ReviewerSummary;
 }

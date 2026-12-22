@@ -23,7 +23,7 @@ export async function getAllSubmissionsForReviewer(): Promise<
   const { data, error } = await supabase
     .from('submissions')
     .select(
-      '*, task:tasks(id, title, xp, order_index), intern:profiles!submissions_intern_id_fkey(id, full_name, email, track)'
+      '*, task:tasks(id, title, xp, order_index), intern:profiles!submissions_intern_id_fkey(id, full_name, email, track, avatar_url, github_url, linkedin_url, portfolio_url, public_profile)'
     )
     .order('updated_at', { ascending: false })
     .returns<SubmissionWithDetails[]>();
