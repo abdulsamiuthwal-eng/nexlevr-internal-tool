@@ -35,7 +35,7 @@ An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Int
 ## Pages
 - `/login` — Production Supabase Auth (Sign-In, Create Account with searchable 44-track selector & Forgot Password)
 - `/intern` — Live Supabase-backed Intern workspace with Rank/XP card, quest unlock timeline, certificate reward, submission history & resources
-- `/reviewer` — Role-guarded Reviewer console with shared Navbar & KPI overview
+- `/reviewer` — Live Supabase-backed Reviewer console with KPI overview, searchable active interns roster & track filters
 - `/settings` — Full account settings portal (Profile photo/links, Track & Role, Password & Security, Appearance, Notifications & Privacy) for both Interns and Reviewers
 
 ## Folder Structure
