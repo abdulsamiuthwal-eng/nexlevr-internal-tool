@@ -1,66 +1,34 @@
 import { Suspense } from 'react';
-import { ClipboardCheck, Users, Inbox } from 'lucide-react';
 import { requireRole } from '@/lib/auth/guards';
+import { getReviewerDashboardData } from '@/lib/queries/reviewer-dashboard';
 import { PageHeader } from '@/components/dashboard/page-header';
-import { StatCard } from '@/components/dashboard/stat-card';
-import { EmptyState } from '@/components/ui/empty-state';
-import { Skeleton } from '@/components/ui/skeleton';
+import { ReviewerStatsGrid } from '@/components/reviewer/reviewer-stats-grid';
+import { InternRosterSection } from '@/components/reviewer/intern-roster-section';
+import ReviewerLoading from './loading';
 
 async function ReviewerConsoleContent() {
   const profile = await requireRole('reviewer');
+  const { internProgressList, summary } =
+    await getReviewerDashboardData(profile);
 
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="Reviewer Console · Evaluation"
+        eyebrow="Reviewer Console · All Tracks Evaluation"
         title="Intern Reviews"
-        subtitle={`Signed in as ${profile.full_name}. Inspect live deployments, leave feedback, and approve quests.`}
+        subtitle={`Signed in as ${profile.full_name}. Track cohort progress, inspect portfolio links, and evaluate submitted quests.`}
       />
 
-      <div className="animate-fade-up-delay grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          icon={Users}
-          label="Active Interns"
-          value="—"
-          helper="Live DB wiring next"
-        />
-        <StatCard
-          icon={Inbox}
-          label="Pending Queue"
-          value="—"
-          helper="Awaiting review"
-        />
-        <StatCard
-          icon={ClipboardCheck}
-          label="Reviewed"
-          value="—"
-          helper="Approved or revised"
-        />
-      </div>
+      <ReviewerStatsGrid summary={summary} />
 
-      <EmptyState
-        icon={ClipboardCheck}
-        title="Review Queue Ready"
-        description="The Nexlevr-styled Reviewer Console is live. In the next step, we will connect real intern rosters, submission links, and Approve / Needs Revision actions."
-      />
+      <InternRosterSection internProgressList={internProgressList} />
     </div>
   );
 }
 
 export default function ReviewerPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="space-y-6">
-          <Skeleton className="h-14 w-64" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<ReviewerLoading />}>
       <ReviewerConsoleContent />
     </Suspense>
   );
