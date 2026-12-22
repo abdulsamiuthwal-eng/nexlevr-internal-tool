@@ -3,12 +3,12 @@ import { requireRole } from '@/lib/auth/guards';
 import { getReviewerDashboardData } from '@/lib/queries/reviewer-dashboard';
 import { PageHeader } from '@/components/dashboard/page-header';
 import { ReviewerStatsGrid } from '@/components/reviewer/reviewer-stats-grid';
-import { InternRosterSection } from '@/components/reviewer/intern-roster-section';
+import { ReviewerWorkspaceTabs } from '@/components/reviewer/reviewer-workspace-tabs';
 import ReviewerLoading from './loading';
 
 async function ReviewerConsoleContent() {
   const profile = await requireRole('reviewer');
-  const { internProgressList, summary } =
+  const { submissions, internProgressList, summary } =
     await getReviewerDashboardData(profile);
 
   return (
@@ -16,12 +16,15 @@ async function ReviewerConsoleContent() {
       <PageHeader
         eyebrow="Reviewer Console · All Tracks Evaluation"
         title="Intern Reviews"
-        subtitle={`Signed in as ${profile.full_name}. Track cohort progress, inspect portfolio links, and evaluate submitted quests.`}
+        subtitle={`Signed in as ${profile.full_name}. Track cohort progress, inspect portfolio links, and approve or request revisions on submitted quests.`}
       />
 
       <ReviewerStatsGrid summary={summary} />
 
-      <InternRosterSection internProgressList={internProgressList} />
+      <ReviewerWorkspaceTabs
+        submissions={submissions}
+        internProgressList={internProgressList}
+      />
     </div>
   );
 }
