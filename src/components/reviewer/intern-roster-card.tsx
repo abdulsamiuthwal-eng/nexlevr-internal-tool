@@ -1,4 +1,4 @@
-import { ExternalLink, Globe, GitBranch, Linkedin } from 'lucide-react';
+import { Briefcase, ExternalLink, Globe, GitBranch } from 'lucide-react';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ProgressBar } from '@/components/ui/progress-bar';
@@ -73,7 +73,7 @@ export function InternRosterCard({ entry }: { entry: InternProgress }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 font-bold text-[var(--ink-muted)] transition-colors hover:border-[var(--accent-ring)] hover:text-[var(--ink)]"
             >
-              <Linkedin className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <Briefcase className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>LinkedIn</span>
               <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
