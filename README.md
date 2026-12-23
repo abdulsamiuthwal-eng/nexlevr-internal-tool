@@ -100,3 +100,33 @@ SQL migrations are located in `supabase/migrations/`:
 3. In **Supabase Dashboard -> Authentication -> URL Configuration**, set:
    - **Site URL:** `https://nexlevr-internal-tool-phi.vercel.app`
    - **Redirect URLs:** `https://nexlevr-internal-tool-phi.vercel.app/**`
+
+## Folder Structure
+
+```text
+src/
+├── app/
+│   ├── (auth)/login/              # Sign-In, Create Account & Password Reset
+│   ├── (dashboard)/
+│   │   ├── intern/                # Intern workspace, quests & submissions
+│   │   ├── reviewer/              # Reviewer console, queue & intern roster
+│   │   ├── settings/              # 5-tab account & profile settings portal
+│   │   ├── layout.tsx             # Protected dashboard shell
+│   │   └── template.tsx           # Smooth route transitions
+│   ├── api/                       # Health, tasks, submissions, review & profile APIs
+│   ├── auth/                      # OAuth/email callback & signout handlers
+│   └── icon.svg                   # Custom NEXLEVR SVG favicon
+├── components/
+│   ├── auth/                      # LoginForm, AuthBrandPanel & TrackSelector
+│   ├── brand/                     # Official NEXLEVR wordmark logo
+│   ├── dashboard/                 # Navbar, Footer, QuestCard, XpProgressCard
+│   ├── intern/                    # SubmissionForm, TrackHeroHeader, Certificate card
+│   ├── reviewer/                  # ReviewQueueSection, ReviewActionForm, InternRoster
+│   ├── settings/                  # Profile, Track, Security, Appearance & Notifications
+│   ├── theme/                     # ThemeProvider, ThemeToggle & DarkBackdrop
+│   └── ui/                        # Reusable Button, Card, Input, Select, Badge, Avatar
+├── lib/                           # Supabase clients, auth guards, queries & validators
+└── types/                         # TypeScript database interfaces
+supabase/
+└── migrations/                    # Ordered PostgreSQL & Storage migrations
+```
