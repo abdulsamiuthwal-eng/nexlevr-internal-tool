@@ -38,3 +38,17 @@ The **NEXLEVR Internal Tool** tracks interns end-to-end across all **44 official
 | **Styling & Motion** | Tailwind CSS v4, custom CSS keyframes & transitions, `lucide-react` |
 | **Database & Auth** | Supabase (PostgreSQL, Row Level Security, Auth, Storage) |
 | **Deployment** | Vercel |
+
+## API & Auth Endpoints
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/health` | Public | Verifies Supabase database connectivity |
+| `GET` | `/api/tasks` | Authenticated | Lists all ordered track quests |
+| `GET` / `POST` | `/api/submissions` | Intern / Reviewer | Fetches submissions or creates/resubmits a quest |
+| `GET` / `PATCH` | `/api/submissions/[id]` | Owner / Reviewer | Reads or edits an unapproved submission |
+| `PATCH` | `/api/submissions/[id]/review` | Reviewer | Approves or requests revisions with feedback |
+| `GET` / `PATCH` | `/api/profile` | Authenticated | Reads or updates profile, avatar, links & preferences |
+| `PATCH` | `/api/profile/track` | Authenticated | Updates selected internship track & level |
+| `GET` | `/auth/callback` | Public | Exchanges Supabase auth code for session |
+| `POST` | `/auth/signout` | Authenticated | Signs out and redirects to `/login` |
