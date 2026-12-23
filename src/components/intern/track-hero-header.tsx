@@ -36,11 +36,13 @@ export function TrackHeroHeader({
   const router = useRouter();
   const parsed = parseTrackLabel(currentTrack);
   const [selectedLevel, setSelectedLevel] = useState<TrackLevel>(parsed.level);
+  const [prevPropLevel, setPrevPropLevel] = useState<TrackLevel>(parsed.level);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
+  if (parsed.level !== prevPropLevel) {
+    setPrevPropLevel(parsed.level);
     setSelectedLevel(parsed.level);
-  }, [parsed.level]);
+  }
 
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [pillStyle, setPillStyle] = useState<{

@@ -20,16 +20,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') {
-      setTheme(attr);
-      return;
-    }
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'dark' || stored === 'light') {
-      setTheme(stored);
-      document.documentElement.setAttribute('data-theme', stored);
-    }
+    const id = requestAnimationFrame(() => {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') {
+        setTheme(attr);
+        return;
+      }
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (stored === 'dark' || stored === 'light') {
+        setTheme(stored);
+        document.documentElement.setAttribute('data-theme', stored);
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   function toggleTheme() {
