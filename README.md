@@ -28,3 +28,13 @@ The **NEXLEVR Internal Tool** tracks interns end-to-end across all **44 official
 - **Reviewer Console (`/reviewer`):** Live KPI summary cards, searchable **Review Queue** with status filter pills (`All`, `Pending`, `Approved`, `Needs Revision`), inline **Approve Quest** / **Request Revision** evaluation form, and **Active Interns** cohort roster with XP bars and portfolio links.
 - **Settings Portal (`/settings`):** Shared across both Intern and Reviewer roles with 5 animated tabs — **Profile** (avatar upload to Supabase Storage, bio, GitHub/LinkedIn/Portfolio links), **Track & Role**, **Security** (password update & reset email), **Appearance**, and **Notifications & Privacy**.
 - **NEXLEVR Design System:** Dual Light (`#f6f3ee` + `#d7372a`) and Dark (`#090607` + blood-red `#e11d2e` spotlight, architectural grid, and animated crimson silk waves) themes with `Space Grotesk`, floating frosted-glass pill navbar, custom SVG favicon, and ember-lit footer.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Framework** | Next.js 16 (App Router, Turbopack, Cache Components) |
+| **Language** | TypeScript 5 |
+| **Styling & Motion** | Tailwind CSS v4, custom CSS keyframes & transitions, `lucide-react` |
+| **Database & Auth** | Supabase (PostgreSQL, Row Level Security, Auth, Storage) |
+| **Deployment** | Vercel |
