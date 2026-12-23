@@ -70,3 +70,25 @@ SQL migrations are located in `supabase/migrations/`:
 1. `001_init.sql` — Creates `profiles`, `tasks` (seeded with Quest 1 & Quest 2), `submissions`, Row Level Security (RLS) policies, and the `handle_new_user()` signup trigger.
 2. `002_track_metadata.sql` — Persists the user's selected track and level from signup metadata.
 3. `003_profile_settings.sql` — Adds profile/social columns (`avatar_url`, `bio`, `github_url`, `linkedin_url`, `portfolio_url`, notification/privacy flags) and configures the public `avatars` Storage bucket with per-user RLS policies.
+
+## Local Development
+
+1. **Clone and install dependencies:**
+   ```bash
+   git clone https://github.com/abdulsamiuthwal-eng/nexlevr-internal-tool.git
+   cd nexlevr-internal-tool
+   npm install
+   ```
+
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and add your Supabase credentials:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
