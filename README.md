@@ -130,3 +130,11 @@ src/
 supabase/
 └── migrations/                    # Ordered PostgreSQL & Storage migrations
 ```
+
+---
+
+<div align="center">
+
+Built by **Abdul Sami Uthwal** for **NEXLEVR** · Quest 1 (AI-Native Full Stack — Advanced Track)
+
+</div>
