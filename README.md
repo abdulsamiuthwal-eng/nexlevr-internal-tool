@@ -52,3 +52,13 @@ The **NEXLEVR Internal Tool** tracks interns end-to-end across all **44 official
 | `PATCH` | `/api/profile/track` | Authenticated | Updates selected internship track & level |
 | `GET` | `/auth/callback` | Public | Exchanges Supabase auth code for session |
 | `POST` | `/auth/signout` | Authenticated | Signs out and redirects to `/login` |
+
+## Application Routes
+
+| Route | Access | Purpose |
+|---|---|---|
+| `/` | Authenticated | Role-based redirect (`/intern` or `/reviewer`) |
+| `/login` | Public | Sign-In, Create Account (44 tracks), and Forgot Password |
+| `/intern` | Intern | Quest timeline, XP tracker, submissions, certificate & resources |
+| `/reviewer` | Reviewer | KPI overview, Review Queue, and Active Interns roster |
+| `/settings` | Authenticated | Profile, Track & Role, Security, Appearance, and Notifications |
