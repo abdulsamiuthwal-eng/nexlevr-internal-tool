@@ -1,6 +1,9 @@
 # Nexlevr Internal Tool
 
 An internal intern-tracking portal built for **NEXLEVR (AI-Native Full Stack Internship — Advanced Track, Quest 1)**.
+
+- **Live Deployment:** https://nexlevr-internal-tool-phi.vercel.app
+- **GitHub Repository:** https://github.com/abdulsamiuthwal-eng/nexlevr-internal-tool
  
 ## Features 
 - **Authentication:** Sign-in for Interns and Reviewers.
