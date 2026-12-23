@@ -92,3 +92,11 @@ SQL migrations are located in `supabase/migrations/`:
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000).
+
+## Production Deployment (Vercel)
+
+1. Push to `master` or deploy directly with `vercel --prod`.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel Project Settings -> Environment Variables.
+3. In **Supabase Dashboard -> Authentication -> URL Configuration**, set:
+   - **Site URL:** `https://nexlevr-internal-tool-phi.vercel.app`
+   - **Redirect URLs:** `https://nexlevr-internal-tool-phi.vercel.app/**`
