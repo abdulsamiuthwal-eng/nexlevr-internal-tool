@@ -16,7 +16,18 @@ export interface Profile {
   email_notifications?: boolean;
   review_alerts?: boolean;
   public_profile?: boolean;
+  is_kicked?: boolean;
   created_at: string;
+}
+
+export interface KickedEmail {
+  id: string;
+  email: string;
+  full_name: string;
+  track: string;
+  reason: string;
+  kicked_by: string | null;
+  kicked_at: string;
 }
 
 export interface Task {
@@ -92,6 +103,7 @@ export interface ReviewerSummary {
 export interface ReviewerDashboardData {
   profile: Profile;
   interns: Profile[];
+  kickedEmails: KickedEmail[];
   tasks: Task[];
   submissions: SubmissionWithDetails[];
   internProgressList: InternProgress[];

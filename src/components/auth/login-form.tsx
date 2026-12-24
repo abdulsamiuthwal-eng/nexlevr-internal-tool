@@ -83,6 +83,27 @@ export function LoginForm({ initialError }: { initialError?: string }) {
 
     setIsSubmitting(true);
 
+    try {
+      const checkRes = await fetch('/api/auth/check-kicked', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const checkJson = (await checkRes.json()) as {
+        ok?: boolean;
+        data?: { kicked?: boolean };
+      };
+      if (checkJson.ok && checkJson.data?.kicked) {
+        setError(
+          'This email has been removed from the workspace by a reviewer.'
+        );
+        setIsSubmitting(false);
+        return;
+      }
+    } catch {
+      // Fail open if pre-check network call fails; server guard still enforces
+    }
+
     if (mode === 'signin') {
       const { data, error: signInError } =
         await supabase.auth.signInWithPassword({

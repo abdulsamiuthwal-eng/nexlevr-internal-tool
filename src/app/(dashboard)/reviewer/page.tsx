@@ -8,7 +8,7 @@ import ReviewerLoading from './loading';
 
 async function ReviewerConsoleContent() {
   const profile = await requireRole('reviewer');
-  const { submissions, internProgressList, summary } =
+  const { submissions, internProgressList, kickedEmails, summary } =
     await getReviewerDashboardData(profile);
 
   return (
@@ -24,6 +24,7 @@ async function ReviewerConsoleContent() {
       <ReviewerWorkspaceTabs
         submissions={submissions}
         internProgressList={internProgressList}
+        kickedEmails={kickedEmails}
       />
     </div>
   );
