@@ -31,12 +31,17 @@ export async function PATCH(request: Request) {
     return apiError('Unauthorized', 401);
   }
 
-  let body: Record<string, unknown>;
+  let rawBody: unknown;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    rawBody = await request.json();
   } catch {
     return apiError('Invalid JSON payload.', 400);
   }
+
+  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+    return apiError('Request body must be a JSON object.', 400);
+  }
+  const body = rawBody as Record<string, unknown>;
 
   const updates: Partial<Profile> = {};
 
