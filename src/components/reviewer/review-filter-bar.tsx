@@ -23,7 +23,7 @@ export function ReviewFilterBar({
     <div
       role="tablist"
       aria-label="Filter submission queue"
-      className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1.5"
+      className="flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--surface-tint)] p-1.5 sm:inline-flex sm:w-auto"
     >
       {FILTER_OPTIONS.map((option) => {
         const active = value === option.value;
@@ -35,7 +35,7 @@ export function ReviewFilterBar({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-150',
+              'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-150 sm:px-4',
               active
                 ? 'bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-sm'
                 : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'

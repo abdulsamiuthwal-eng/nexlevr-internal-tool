@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ClipboardCheck, ShieldOff, Users } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type {
@@ -25,29 +25,65 @@ export function ReviewerWorkspaceTabs({
 }) {
   const [tab, setTab] = useState<ReviewerTab>('queue');
   const pendingCount = submissions.filter((s) => s.status === 'pending').length;
+
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [pillStyle, setPillStyle] = useState<{
+    left: number;
+    width: number;
+    top: number;
+    height: number;
+    ready: boolean;
+  }>({ left: 0, width: 0, top: 6, height: 0, ready: false });
+
   const activeIndex = tab === 'queue' ? 0 : tab === 'interns' ? 1 : 2;
+
+  useEffect(() => {
+    function measure() {
+      const el = buttonRefs.current[activeIndex];
+      if (!el) return;
+      setPillStyle({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        top: el.offsetTop,
+        height: el.offsetHeight,
+        ready: true,
+      });
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [activeIndex, pendingCount, kickedEmails.length]);
 
   return (
     <div className="space-y-6">
       <div
         role="tablist"
         aria-label="Reviewer sections"
-        className="relative grid w-full grid-cols-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1 backdrop-blur-xl sm:inline-grid sm:w-auto sm:p-1.5"
+        className="relative flex w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl sm:inline-flex sm:w-auto"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-[calc((100%-12px)/3)] rounded-full bg-[var(--cta-bg)] shadow-[0_6px_20px_-6px_var(--accent-glow)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{
-            transform: `translateX(${activeIndex * 100}%)`,
-          }}
-        />
+        {pillStyle.ready ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute rounded-full bg-[var(--cta-bg)] shadow-[0_6px_20px_-6px_var(--accent-glow)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              left: `${pillStyle.left}px`,
+              width: `${pillStyle.width}px`,
+              top: `${pillStyle.top}px`,
+              height: `${pillStyle.height}px`,
+            }}
+          />
+        ) : null}
+
         <button
+          ref={(node) => {
+            buttonRefs.current[0] = node;
+          }}
           type="button"
           role="tab"
           aria-selected={tab === 'queue'}
           onClick={() => setTab('queue')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
+            'relative z-10 inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors duration-200 sm:px-5 sm:text-sm',
             tab === 'queue'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -63,12 +99,15 @@ export function ReviewerWorkspaceTabs({
         </button>
 
         <button
+          ref={(node) => {
+            buttonRefs.current[1] = node;
+          }}
           type="button"
           role="tab"
           aria-selected={tab === 'interns'}
           onClick={() => setTab('interns')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
+            'relative z-10 inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors duration-200 sm:px-5 sm:text-sm',
             tab === 'interns'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -79,12 +118,15 @@ export function ReviewerWorkspaceTabs({
         </button>
 
         <button
+          ref={(node) => {
+            buttonRefs.current[2] = node;
+          }}
           type="button"
           role="tab"
           aria-selected={tab === 'kicked'}
           onClick={() => setTab('kicked')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
+            'relative z-10 inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors duration-200 sm:px-5 sm:text-sm',
             tab === 'kicked'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
