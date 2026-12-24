@@ -84,6 +84,7 @@ export async function PATCH(
       repo_url: parsed.data.repo_url,
       notes: parsed.data.notes ?? '',
       status: 'pending',
+      reviewer_feedback: '',
       updated_at: new Date().toISOString(),
     })
     .eq('id', id)

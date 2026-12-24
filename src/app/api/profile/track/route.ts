@@ -14,14 +14,18 @@ export async function PATCH(request: Request) {
     return apiError('Unauthorized', 401);
   }
 
-  let body: unknown;
+  let rawBody: unknown;
   try {
-    body = await request.json();
+    rawBody = await request.json();
   } catch {
     return apiError('Invalid JSON payload.', 400);
   }
 
-  const { trackName, trackLevel } = body as {
+  if (!rawBody || typeof rawBody !== 'object' || Array.isArray(rawBody)) {
+    return apiError('Request body must be a JSON object.', 400);
+  }
+
+  const { trackName, trackLevel } = rawBody as {
     trackName?: string;
     trackLevel?: TrackLevel;
   };

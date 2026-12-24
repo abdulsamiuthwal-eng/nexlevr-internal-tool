@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, CheckCircle2, RotateCcw, X } from 'lucide-react';
 import { Alert } from '@/components/ui/alert';
@@ -35,6 +35,17 @@ export function ReviewActionForm({
   >(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useEffect(() => {
+    if (!confirmDecision) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape' && submitting === null) {
+        setConfirmDecision(null);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [confirmDecision, submitting]);
 
   function openConfirmation(decision: 'approved' | 'needs_revision') {
     setError('');
