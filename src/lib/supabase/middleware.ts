@@ -40,6 +40,10 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
+  if (pathname.startsWith('/api/')) {
+    return supabaseResponse;
+  }
+
   if (!user && !isPublicPath(pathname) && pathname !== '/') {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
