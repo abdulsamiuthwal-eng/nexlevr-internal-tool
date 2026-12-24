@@ -4,7 +4,9 @@ import {
   getAllSubmissionsForReviewer,
   getSubmissionsByIntern,
 } from '@/lib/queries/submissions';
-import { getTaskById } from '@/lib/queries/tasks';
+import { getAllTasks, getTaskById } from '@/lib/queries/tasks';
+import { isTaskUnlocked } from '@/lib/quests/progression';
+import { mapSubmissionsByTaskId } from '@/lib/quests/submission-map';
 import { createClient } from '@/lib/supabase/server';
 import { validateSubmissionPayload } from '@/lib/validators/submission';
 import { isValidUuid } from '@/lib/validators/uuid';
@@ -55,6 +57,15 @@ export async function POST(request: Request) {
     return apiError('Quest not found.', 404);
   }
 
+  const [allTasks, internSubmissions] = await Promise.all([
+    getAllTasks(),
+    getSubmissionsByIntern(session.profile.id),
+  ]);
+  const submissionMap = mapSubmissionsByTaskId(internSubmissions);
+  if (!isTaskUnlocked(task, allTasks, submissionMap)) {
+    return apiError('Previous quest must be approved before submitting this quest.', 403);
+  }
+
   const supabase = await createClient();
   const { data: existing } = await supabase
     .from('submissions')
@@ -75,6 +86,7 @@ export async function POST(request: Request) {
         repo_url: parsed.data.repo_url,
         notes: parsed.data.notes ?? '',
         status: 'pending',
+        reviewer_feedback: '',
         updated_at: new Date().toISOString(),
       })
       .eq('id', existing.id)
