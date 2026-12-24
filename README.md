@@ -70,6 +70,13 @@ SQL migrations are located in `supabase/migrations/`:
 1. `001_init.sql` — Creates `profiles`, `tasks` (seeded with Quest 1 & Quest 2), `submissions`, Row Level Security (RLS) policies, and the `handle_new_user()` signup trigger.
 2. `002_track_metadata.sql` — Persists the user's selected track and level from signup metadata.
 3. `003_profile_settings.sql` — Adds profile/social columns (`avatar_url`, `bio`, `github_url`, `linkedin_url`, `portfolio_url`, notification/privacy flags) and configures the public `avatars` Storage bucket with per-user RLS policies.
+4. `004_security_indexes.sql` — Adds query indexes on `submissions(intern_id, status)`, `submissions(updated_at)`, and `profiles(role)`.
+
+## Security
+
+- **Row Level Security (RLS):** Enabled across `profiles`, `tasks`, `submissions`, and `avatars` Storage.
+- **Role & Ownership Guards:** Every dashboard and API route enforces `requireAuth()` / `requireRole()` and verifies submission ownership or reviewer role.
+- **Hardening:** Security headers (`X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`), open-redirect sanitization on `/auth/callback`, server-side quest unlock enforcement, and strict URL/UUID/JSON body validation.
 
 ## Local Development
 
