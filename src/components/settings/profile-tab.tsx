@@ -246,7 +246,13 @@ export function ProfileTab({ profile }: { profile: Profile }) {
           </div>
 
           <div className="flex justify-end pt-2">
-            <Button type="submit" variant="secondary" size="lg" isLoading={saving}>
+            <Button
+              type="submit"
+              variant="secondary"
+              size="lg"
+              disabled={uploading}
+              isLoading={saving}
+            >
               <Save className="h-4 w-4" />
               <span>Save Profile</span>
             </Button>
