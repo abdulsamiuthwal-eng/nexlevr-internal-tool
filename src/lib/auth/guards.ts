@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { createClient } from '@/lib/supabase/server';
 import { getCurrentSession } from './session';
 import type { Profile, UserRole } from '@/types/database';
 
@@ -7,6 +8,12 @@ export async function requireAuth(): Promise<Profile> {
 
   if (!session || !session.profile) {
     redirect('/login');
+  }
+
+  if (session.profile.is_kicked) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+    redirect('/login?error=kicked');
   }
 
   return session.profile;

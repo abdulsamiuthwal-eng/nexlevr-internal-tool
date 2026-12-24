@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   '/auth/callback',
   '/auth/signout',
   '/api/health',
+  '/api/auth/check-kicked',
 ];
 
 function isPublicPath(pathname: string): boolean {

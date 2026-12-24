@@ -17,9 +17,11 @@ async function LoginFormSection({
 }) {
   const params = await searchParams;
   const initialError =
-    params.error === 'auth_callback_failed'
-      ? 'Authentication link expired or invalid. Please sign in again.'
-      : undefined;
+    params.error === 'kicked'
+      ? 'This account or email has been removed from the workspace by a reviewer.'
+      : params.error === 'auth_callback_failed'
+        ? 'Authentication link expired or invalid. Please sign in again.'
+        : undefined;
 
   return <LoginForm initialError={initialError} />;
 }
