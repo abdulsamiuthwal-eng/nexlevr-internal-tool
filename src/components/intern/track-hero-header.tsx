@@ -48,8 +48,10 @@ export function TrackHeroHeader({
   const [pillStyle, setPillStyle] = useState<{
     left: number;
     width: number;
+    top: number;
+    height: number;
     ready: boolean;
-  }>({ left: 0, width: 0, ready: false });
+  }>({ left: 0, width: 0, top: 6, height: 0, ready: false });
 
   const trackName = parsed.name;
   const category = getTrackCategory(trackName);
@@ -64,6 +66,8 @@ export function TrackHeroHeader({
       setPillStyle({
         left: el.offsetLeft,
         width: el.offsetWidth,
+        top: el.offsetTop,
+        height: el.offsetHeight,
         ready: true,
       });
     }
@@ -179,15 +183,17 @@ export function TrackHeroHeader({
       <div
         role="tablist"
         aria-label="Track level switcher"
-        className="relative flex w-full flex-wrap items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl"
+        className="relative flex w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl sm:gap-1.5"
       >
         {pillStyle.ready ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-[var(--cta-bg)] shadow-[0_6px_20px_-6px_var(--accent-glow)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute rounded-full bg-[var(--cta-bg)] shadow-[0_6px_20px_-6px_var(--accent-glow)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               left: `${pillStyle.left}px`,
               width: `${pillStyle.width}px`,
+              top: `${pillStyle.top}px`,
+              height: `${pillStyle.height}px`,
             }}
           />
         ) : null}
@@ -207,7 +213,7 @@ export function TrackHeroHeader({
               aria-busy={active && saving}
               onClick={() => handleLevelChange(level)}
               className={cn(
-                'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-colors duration-200 active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm',
+                'relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold transition-colors duration-200 active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm',
                 active
                   ? 'text-[var(--cta-text)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -227,7 +233,7 @@ export function TrackHeroHeader({
         <button
           type="button"
           onClick={scrollToResources}
-          className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
+          className="relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
         >
           <BookOpen className="h-4 w-4 text-[var(--accent)]" />
           <span>Resources</span>
