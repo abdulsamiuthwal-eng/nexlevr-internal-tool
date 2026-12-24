@@ -24,6 +24,7 @@ async function ReviewerConsoleContent() {
       <ReviewerWorkspaceTabs
         submissions={submissions}
         internProgressList={internProgressList}
+        kickedEmails={kickedEmails}
       />
     </div>
   );
