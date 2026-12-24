@@ -22,7 +22,7 @@ export function QuestCard({
   children,
 }: QuestCardProps) {
   return (
-    <div className="relative flex gap-4 sm:gap-5">
+    <div className="relative flex gap-3 sm:gap-5">
       <div className="flex flex-col items-center">
         <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
           {active ? (

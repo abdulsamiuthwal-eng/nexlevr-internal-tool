@@ -207,7 +207,7 @@ export function TrackHeroHeader({
               aria-busy={active && saving}
               onClick={() => handleLevelChange(level)}
               className={cn(
-                'relative z-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors duration-200 active:scale-95',
+                'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-colors duration-200 active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm',
                 active
                   ? 'text-[var(--cta-text)]'
                   : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -227,7 +227,7 @@ export function TrackHeroHeader({
         <button
           type="button"
           onClick={scrollToResources}
-          className="relative z-10 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] active:scale-95"
+          className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-[var(--ink-muted)] transition-all duration-200 hover:bg-[var(--surface-tint)] hover:text-[var(--ink)] active:scale-95 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
         >
           <BookOpen className="h-4 w-4 text-[var(--accent)]" />
           <span>Resources</span>

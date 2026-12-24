@@ -32,7 +32,7 @@ export function ReviewerWorkspaceTabs({
       <div
         role="tablist"
         aria-label="Reviewer sections"
-        className="relative inline-grid grid-cols-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1.5 backdrop-blur-xl"
+        className="relative grid w-full grid-cols-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] p-1 backdrop-blur-xl sm:inline-grid sm:w-auto sm:p-1.5"
       >
         <span
           aria-hidden="true"
@@ -47,7 +47,7 @@ export function ReviewerWorkspaceTabs({
           aria-selected={tab === 'queue'}
           onClick={() => setTab('queue')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200',
+            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
             tab === 'queue'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -68,7 +68,7 @@ export function ReviewerWorkspaceTabs({
           aria-selected={tab === 'interns'}
           onClick={() => setTab('interns')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200',
+            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
             tab === 'interns'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
@@ -84,7 +84,7 @@ export function ReviewerWorkspaceTabs({
           aria-selected={tab === 'kicked'}
           onClick={() => setTab('kicked')}
           className={cn(
-            'relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200',
+            'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs font-bold transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-sm',
             tab === 'kicked'
               ? 'text-[var(--cta-text)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
