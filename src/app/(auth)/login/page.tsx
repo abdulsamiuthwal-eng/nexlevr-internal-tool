@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { AuthBrandPanel } from '@/components/auth/auth-brand-panel';
 import { LoginForm } from '@/components/auth/login-form';
+import { LoginIntroSplash } from '@/components/auth/login-intro-splash';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import {
   Card,
@@ -33,6 +34,7 @@ export default function LoginPage({
 }) {
   return (
     <main className="relative z-10 flex min-h-screen flex-col justify-center px-4 py-6 sm:px-6 lg:px-8">
+      <LoginIntroSplash />
       <div className="mx-auto mb-4 flex w-full max-w-5xl justify-end">
         <ThemeToggle />
       </div>
