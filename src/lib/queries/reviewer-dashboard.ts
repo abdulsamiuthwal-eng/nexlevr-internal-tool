@@ -1,4 +1,5 @@
 import { getAllInterns } from './profiles';
+import { getKickedEmails } from './kicked-emails';
 import { getAllTasks } from './tasks';
 import { getAllSubmissionsForReviewer } from './submissions';
 import { computeInternProgress } from './progress';
@@ -8,8 +9,9 @@ import type { Profile, ReviewerDashboardData } from '@/types/database';
 export async function getReviewerDashboardData(
   profile: Profile
 ): Promise<ReviewerDashboardData> {
-  const [interns, tasks, submissions] = await Promise.all([
+  const [interns, kickedEmails, tasks, submissions] = await Promise.all([
     getAllInterns(),
+    getKickedEmails(),
     getAllTasks(),
     getAllSubmissionsForReviewer(),
   ]);
@@ -27,6 +29,7 @@ export async function getReviewerDashboardData(
   return {
     profile,
     interns,
+    kickedEmails,
     tasks,
     submissions,
     internProgressList,

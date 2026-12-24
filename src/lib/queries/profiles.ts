@@ -19,6 +19,7 @@ export async function getAllInterns(): Promise<Profile[]> {
     .from('profiles')
     .select('*')
     .eq('role', 'intern')
+    .neq('is_kicked', true)
     .order('created_at', { ascending: true })
     .returns<Profile[]>();
 
